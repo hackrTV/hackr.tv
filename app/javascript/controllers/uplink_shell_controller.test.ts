@@ -343,7 +343,7 @@ describe('UplinkShellController', () => {
     state({ atBottom: true, unread: 0 })
     window.dispatchEvent(new Event('pagehide'))
     expect(fetchMock).toHaveBeenCalledTimes(1)
-    expect((fetchMock.mock.calls[0][1] as RequestInit).keepalive).toBe(true)
+    expect((fetchMock.mock.calls[0]![1] as RequestInit).keepalive).toBe(true)
     vi.advanceTimersByTime(2000)
     expect(fetchMock).toHaveBeenCalledTimes(1) // the timer was cleared by the flush
 

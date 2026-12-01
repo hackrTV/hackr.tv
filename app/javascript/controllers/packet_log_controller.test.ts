@@ -312,7 +312,7 @@ describe('PacketLogController', () => {
       await settle()
 
       expect(fetchMock).toHaveBeenCalledTimes(1)
-      expect(String(fetchMock.mock.calls[0][0])).toContain('/uplink/log?channel=ambient&before=41')
+      expect(String(fetchMock.mock.calls[0]![0])).toContain('/uplink/log?channel=ambient&before=41')
       expect(ids()).toEqual(['chat_message_39', 'chat_message_40', 'chat_message_41', 'chat_message_42'])
       expect(sentinel().nextElementSibling!.id).toBe('chat_message_39')
       expect(log().scrollTop).toBe(200) // two packets of height landed above the viewport; no re-pin
@@ -471,7 +471,7 @@ describe('PacketLogController', () => {
       intersect!()
       await settle()
 
-      expect(String(fetchMock.mock.calls[0][0])).toContain('/uplink/log?channel=ambient&after=12')
+      expect(String(fetchMock.mock.calls[0]![0])).toContain('/uplink/log?channel=ambient&after=12')
       expect(ids()).toEqual(['chat_message_10', 'chat_message_11', 'chat_message_12', 'chat_message_13', 'chat_message_20', 'chat_message_21'])
       expect(bottom()).toBeNull() // the present: the sentinel is gone, so 21 sits right behind 20
       expect(cont(13)).toBe(true) // continues 12 across the seam

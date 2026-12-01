@@ -53,10 +53,10 @@ describe('MembersController', () => {
     await start()
 
     const rows = document.querySelectorAll('.uplink-member')
-    expect(rows[0].classList.contains('uplink-member--self')).toBe(false)
-    expect(rows[0].querySelector('.uplink-member-name')!.textContent).toBe('SIG-A1B2C3')
-    expect(rows[1].classList.contains('uplink-member--self')).toBe(true)
-    expect(rows[1].querySelector('.uplink-member-name')!.textContent).toBe('@xeraen')
+    expect(rows[0]!.classList.contains('uplink-member--self')).toBe(false)
+    expect(rows[0]!.querySelector('.uplink-member-name')!.textContent).toBe('SIG-A1B2C3')
+    expect(rows[1]!.classList.contains('uplink-member--self')).toBe(true)
+    expect(rows[1]!.querySelector('.uplink-member-name')!.textContent).toBe('@xeraen')
     expect((rows[1] as HTMLElement).title).toBe('You')
   })
 

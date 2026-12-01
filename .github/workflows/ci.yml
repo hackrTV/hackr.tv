@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [ main ]
+    branches: [ master ]
 
 jobs:
   scan_ruby:
@@ -105,6 +105,9 @@ jobs:
 
       - name: Lint TypeScript/React code
         run: pnpm lint
+
+      - name: Type-check TypeScript
+        run: pnpm exec tsc --noEmit
 
       - name: Run Vitest tests
         run: pnpm test:run
