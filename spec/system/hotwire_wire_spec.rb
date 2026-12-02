@@ -319,7 +319,7 @@ RSpec.describe "Hotwire wire feed", type: :system do
     root = create(:pulse, grid_hackr: other, content: "Narrow root")
     create(:pulse, grid_hackr: other, content: "Narrow splice", parent_pulse_id: root.id)
     log_in!(hackr)
-    page.driver.resize(1024, 800)
+    page.current_window.resize_to(1024, 800)
     visit "/wire"
 
     expect(page).to have_content("Narrow root")
@@ -332,7 +332,7 @@ RSpec.describe "Hotwire wire feed", type: :system do
     expect(page).to have_no_css(".wire-page.wire-mutt")
     expect(page).to have_content("Narrow splice")
   ensure
-    page.driver.resize(1400, 900)
+    page.current_window.resize_to(1400, 900)
   end
 
   it "reads the WIRE as mutt: v flips to the index/pager shell, the cursor opens on the first line, flags mark own/echoed/new, v returns" do
@@ -394,12 +394,12 @@ RSpec.describe "Hotwire wire feed", type: :system do
   it "shows the owner's delete control without hover on a phone-width viewport" do
     mine = create(:pulse, grid_hackr: hackr, content: "Pocket pulse")
     log_in!(hackr)
-    page.driver.resize(390, 800)
+    page.current_window.resize_to(390, 800)
     visit "/wire"
 
     within("#pulse_#{mine.id}") { expect(page).to have_css(".delete-button", visible: true) }
     expect(page).to have_no_css(".wire-bar-keys", visible: true)
   ensure
-    page.driver.resize(1400, 900)
+    page.current_window.resize_to(1400, 900)
   end
 end

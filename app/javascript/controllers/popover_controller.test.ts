@@ -281,13 +281,13 @@ describe('PopoverController', () => {
     await Promise.resolve() // Stimulus binds the injected rows' actions on the mutation microtask
     const rows = pins().querySelectorAll<HTMLAnchorElement>('.uplink-pin-jump')
 
-    rows[1].click() // id 404: beyond the loaded history — /uplink?around=404 opens the log on it
+    rows[1]!.click() // id 404: beyond the loaded history — /uplink?around=404 opens the log on it
     expect(outcomes.at(-1)).toBe(false)
     expect(pins().hidden).toBe(false)
     expect(scrollIntoView).not.toHaveBeenCalled()
     expect(document.querySelector('.packet--flash')).toBeNull()
 
-    rows[0].click()
+    rows[0]!.click()
     expect(outcomes.at(-1)).toBe(true)
     expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center' })
     expect(scrollIntoView.mock.instances[0]).toBe(document.getElementById('chat_message_1'))

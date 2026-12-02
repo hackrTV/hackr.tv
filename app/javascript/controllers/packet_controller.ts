@@ -107,7 +107,7 @@ export default class extends Controller<HTMLElement> {
 
   private packetId (): string | null {
     const match = this.element.id.match(/(\d+)$/)
-    return match ? match[1] : null
+    return match?.[1] ?? null
   }
 
   private meta (name: string): string | null {

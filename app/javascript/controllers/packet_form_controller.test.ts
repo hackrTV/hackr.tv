@@ -104,10 +104,10 @@ describe('PacketFormController', () => {
       input().dispatchEvent(consumed)
       expect(requestSubmit).not.toHaveBeenCalled()
 
-      document.querySelector('.emote-menu')!.hidden = false // menu open: Enter belongs to the picker
+      document.querySelector<HTMLElement>('.emote-menu')!.hidden = false // menu open: Enter belongs to the picker
       expect(enter().defaultPrevented).toBe(false)
       expect(requestSubmit).not.toHaveBeenCalled()
-      document.querySelector('.emote-menu')!.hidden = true
+      document.querySelector<HTMLElement>('.emote-menu')!.hidden = true
 
       expect(enter().defaultPrevented).toBe(true)
       expect(requestSubmit).toHaveBeenCalledTimes(1)
