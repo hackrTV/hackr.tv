@@ -19,7 +19,7 @@ module Admin
       [:emotes, %w[/root/emotes]],
       [:uplink, %w[/root/uplink]],
       [:grid, %w[/root/grid /root/grid_*]],
-      [:meta, %w[/root/error_groups /root/data_audit_flags /root/analytics /root/overlays /root/world_event_feed /root/redirects /root/test_*]],
+      [:meta, %w[/root/error_groups /root/data_audit_flags /root/analytics /root/overlays /root/world_event_feed /root/site_parts /root/redirects /root/test_*]],
       [:dashboard, %w[=/root]]
     ].freeze
 

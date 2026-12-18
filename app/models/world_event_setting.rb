@@ -8,7 +8,6 @@
 #  id                       :integer          not null, primary key
 #  simulator_enabled        :boolean          default(TRUE), not null
 #  target_events_per_minute :integer          default(12), not null
-#  visible                  :boolean          default(FALSE), not null
 #  created_at               :datetime         not null
 #  updated_at               :datetime         not null
 #
@@ -26,9 +25,5 @@ class WorldEventSetting < ApplicationRecord
 
   def self.simulator_enabled?
     current.simulator_enabled
-  end
-
-  def self.visible?
-    current.visible
   end
 end

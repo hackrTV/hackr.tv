@@ -42,7 +42,7 @@ RSpec.describe "Admin test guide", type: :request do
     expect(body).to include("BREACH", "GUIDE · THE GRID", "/root/test_guide/35_tactical_panels", "[&lt;] PREV", 'data-command="prev"', "/root/test_guide/37_grid_meta_pages", "[&gt;] NEXT", 'data-command="next"', "[&lt;] GUIDE", 'data-command="back"')
     expect(body).to include('<div class="tguide-article" id="test-guide-article" data-run-id="">', "tg-step", "admin_test_guide")
     expect(body).not_to include("// RECORD //", "[PASS]")
-    expect(body).to include("(prev next back errors flags analytics runs root)")
+    expect(body).to include("(prev next back errors flags analytics parts runs root)")
   end
 
   it "redirects unknown slugs with [ERR]" do

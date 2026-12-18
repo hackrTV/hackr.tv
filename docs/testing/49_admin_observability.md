@@ -8,8 +8,8 @@ minutes: 15
 Every screen here is a console screen (the music screens' idiom): a
 bar, `[OK]` / `[ERR]` replies under it, `// RULES //`, ledgers,
 `// DESTINATIONS //` and the `>` prompt. Steps 1–7 are META screens
-(`ROOT · META` in the bar, `[ERRORS] [FLAGS] [ANALYTICS] [GUIDE]
-[RUNS] [ROOT]` minus the screen's own); step 8's world feed is a
+(`ROOT · META` in the bar, `[ERRORS] [FLAGS] [ANALYTICS] [PARTS]
+[GUIDE] [RUNS] [ROOT]` minus the screen's own); step 8's world feed is a
 STREAMS screen with the streams destinations. No TuiCss window, table
 or button anywhere.
 
@@ -95,8 +95,9 @@ or button anywhere.
 
 8. `/root` → World Feed. → A console screen: SIMULATOR ON / OFF (and
    HIDDEN while invisible) badges in the bar, `// STATUS //` tiles
-   (organic rate, target, totals, simulants), `// SETTINGS //` (the
-   visibility flag article 21 toggled), `// MANUAL PUBLISH //` (already
+   (organic rate, target, totals, simulants), `// SETTINGS //` (target
+   rate, simulator; who sees the feed is its row on `/root/site_parts`,
+   article 21), `// MANUAL PUBLISH //` (already
    exercised) and `// RECENT EVENTS //` (time · type · message over the
    alias · SIM / ORG) all render.
 

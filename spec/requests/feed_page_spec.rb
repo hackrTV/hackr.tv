@@ -5,20 +5,19 @@ RSpec.describe "Feed page", type: :request do
   let!(:hackr) { create(:grid_hackr, password: "hackthegrid") }
 
   def show_feed!
-    WorldEventSetting.current.update!(visible: true)
+    SitePart.set!(:feed, true)
   end
 
   describe "GET /feed" do
-    it "redirects to root when the feed is hidden" do
-      WorldEventSetting.current.update!(visible: false)
-
+    it "shows the coming-soon page while the feed is closed" do
       get "/feed"
 
-      expect(response).to redirect_to("/")
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("World Feed", "will open soon")
+      expect(response.body).not_to include("HACKR.TV // WORLD FEED")
     end
 
-    it "lets admins preview a hidden feed" do
-      WorldEventSetting.current.update!(visible: false)
+    it "lets admins preview a closed feed" do
       admin = create(:grid_hackr, :admin, password: "hackthegrid")
       post "/grid/login", params: {hackr_alias: admin.hackr_alias, password: "hackthegrid"}
 

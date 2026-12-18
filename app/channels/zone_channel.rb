@@ -9,9 +9,7 @@ class ZoneChannel < ApplicationCable::Channel
       return
     end
 
-    # Admin preview (controlled rollout): the grid is admin-only for now
-    # — remove this check when the tactical surface reopens.
-    unless current_hackr.admin?
+    unless SitePart.open_for?(:tactical, current_hackr)
       reject
       return
     end

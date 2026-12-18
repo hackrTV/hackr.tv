@@ -2,7 +2,7 @@
 
 class WorldEventFeedChannel < ApplicationCable::Channel
   def subscribed
-    unless WorldEventSetting.visible? || current_hackr&.admin?
+    unless SitePart.open_for?(:feed, current_hackr)
       reject
       return
     end

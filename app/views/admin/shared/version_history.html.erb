@@ -12,10 +12,11 @@
 <% name = @record.respond_to?(:name) ? @record.name : (@record.respond_to?(:title) ? @record.title : "##{@record.id}") %>
 <% content_for :title, "/root/history :: #{name}" %>
 <% child_count = @entries.count { |entry| entry[:source] != @model_name } %>
+<% editable = controller.action_methods.include?("edit") %>
 <div class="console console--root" data-controller="terminal" data-boot="done">
   <%= render layout: "admin/console/bar", locals: {title: name, sub: "ROOT · #{@model_name.upcase} · HISTORY#{" · #{@record.slug}" if @record.respond_to?(:slug)}"} do %>
     <%= link_to "[<] BACK", @back_path, class: "console-bar-link", data: {command: "back"} %>
-    <%= link_to "[EDIT]", url_for(action: :edit, id: @record, only_path: true), class: "console-bar-link", data: {command: "edit"} %>
+    <%= link_to "[EDIT]", url_for(action: :edit, id: @record, only_path: true), class: "console-bar-link", data: {command: "edit"} if editable %>
   <% end %>
   <%= render "admin/console/flash" %>
 
@@ -70,5 +71,5 @@
   </section>
 
   <div class="console-rule"><span>// END OF RECORD //</span></div>
-  <%= render "shared/console_prompt", hint: safe_join(["type ", tag.span("back", class: "console-dim"), " or ", tag.span("edit", class: "console-dim"), " · enter · ? help"]) %>
+  <%= render "shared/console_prompt", hint: safe_join(["type ", tag.span("back", class: "console-dim"), (safe_join([" or ", tag.span("edit", class: "console-dim")]) if editable), " · enter · ? help"]) %>
 </div>

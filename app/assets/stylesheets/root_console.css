@@ -123,6 +123,7 @@
 .rc-ledger--alerts { --rc-cols: 5ch minmax(0, 1fr) 10ch 18ch auto; } /* NN · title · status · created · links */
 .rc-ledger--events { --rc-cols: 9ch 22ch minmax(0, 1fr) 4ch; } /* the world feed: time · type · message · SIM */
 .rc-ledger--playlists { --rc-cols: 5ch minmax(0, 1fr) 10ch 14ch 10ch; } /* NN · name · tracks · crossfade · volume */
+.rc-ledger--siteparts { --rc-cols: 5ch minmax(0, 1fr) 22ch 170px; } /* the site's parts: NN · title over slug · OPEN / ADMINS ONLY (· VIA GRID) · [HISTORY] [CLOSE] */
 .rc-ledger--surface { --rc-cols: 36ch minmax(0, 1fr); } /* the overlays' HUD data surface: endpoint · what it carries */
 /* Ledgers whose rows carry a varying set of buttons size the links
  * column to the widest set, so the cells line up row to row (measured
@@ -356,6 +357,9 @@
   .rc-stats { gap: 8px 20px; }
   .rc-ledger--events .rc-row { grid-template-columns: 9ch minmax(0, 1fr); }
   .rc-ledger--surface .rc-row { grid-template-columns: minmax(0, 1fr); }
+  /* The parts keep their state; the buttons drop to a line of their own. */
+  .rc-ledger--siteparts .rc-row .rc-cell:not(.rc-links) { display: block; }
+  .rc-ledger--siteparts .rc-links { grid-column: 2 / -1; justify-content: flex-start; }
   .rc-ledger--pulses .rc-row { grid-template-columns: 5ch 14px minmax(0, 1fr); }
   .rc-ledger--pulses .rc-links { grid-column: 3 / -1; justify-content: flex-start; }
   .rc-ledger--chat .rc-row { grid-template-columns: 9ch minmax(0, 1fr); }

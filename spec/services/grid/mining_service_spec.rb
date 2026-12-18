@@ -134,6 +134,24 @@ RSpec.describe Grid::MiningService do
       expect(cache.balance).to be > 0 # earns even with rig off
     end
 
+    it "awards the bonus to a hackr watching on home with no Uplink presence (Uplink closed)" do
+      hackr, cache, _ = setup_hackr_with_rig(active: false)
+      blacked_out, blacked_out_cache, _ = setup_hackr_with_rig(active: false)
+      gone, gone_cache, _ = setup_hackr_with_rig(active: false)
+      stream = HackrStream.create!(artist: artist, is_live: true, live_url: "https://example.com", started_at: Time.current)
+      channel
+      [hackr, blacked_out].each do |h|
+        HackrWatchSession.create!(grid_hackr: h, hackr_stream: stream, connected_at: 1.minute.ago, last_heartbeat_at: 1.minute.ago, accumulated_seconds: 60)
+      end
+      HackrWatchSession.create!(grid_hackr: gone, hackr_stream: stream, connected_at: 1.hour.ago, last_heartbeat_at: 10.minutes.ago, accumulated_seconds: 60)
+      create(:user_punishment, grid_hackr: blacked_out, punishment_type: "blackout")
+
+      described_class.tick!
+      expect(cache.balance).to be > 0
+      expect(blacked_out_cache.balance).to eq(0)
+      expect(gone_cache.balance).to eq(0)
+    end
+
     it "does not award stream bonus when no stream is live" do
       hackr, cache, _rig = setup_hackr_with_rig(active: false)
 

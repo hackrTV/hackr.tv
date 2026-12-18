@@ -144,9 +144,9 @@
 - **Real-time Event Feed** - Live feed mixing organic game activity with simulated population activity, for the on-stream HUD app and the in-site `/feed` page
 - **9 Event Types** - clearance_up, mission_accepted, mission_completed, breach_completed, rep_tier_changed, achievement_unlocked, hackr_registered, wire_post, manual
 - **Population Simulator** - 125 seeded simulant accounts with consistent state progression; `SimulatorJob` targets a configurable events-per-minute rate, backfilling the deficit below organic activity
-- **Visibility Toggle** - Ships gated (`visible=false`); when off, the feed nav hides, the page redirects, the channel rejects non-admins, and the public API returns empty
+- **Visibility** - The `feed` site part on `/root/site_parts` (ships closed); while closed, the feed nav hides, `/feed` shows the coming-soon page, the channel rejects non-admins, and the public API answers 403
 - **HUD Feed** - `GET /api/world_events` backlog + `WorldEventFeedChannel` live stream for the external HUD app
-- **Admin Panel** - `/root/world_event_feed` for settings (target rate, simulator toggle, visibility), manual publish, and recent-event review
+- **Admin Panel** - `/root/world_event_feed` for settings (target rate, simulator toggle), manual publish, and recent-event review
 - **Admin API** - `POST /api/admin/world_events` (Bearer token) for external publishers (e.g. Synthia)
 
 ### OBS Overlay System
@@ -684,7 +684,7 @@ bin/rails data:content              # Codex, hackr_logs, wire, handbook
 ### World Event Feed
 - **world_events** - event_type, hackr_alias, data (JSON), simulated, created_at
 - **world_event_simulants** - grid_hackr_id (unique), state (JSON) for consistent simulated progression
-- **world_event_settings** - singleton (target_events_per_minute, simulator_enabled, visible)
+- **world_event_settings** - singleton (target_events_per_minute, simulator_enabled)
 
 ### Observability & Telemetry
 - **error_groups / error_occurrences** - fingerprinted error tracking with lifecycle status

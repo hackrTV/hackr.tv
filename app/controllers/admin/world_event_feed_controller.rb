@@ -57,7 +57,7 @@ class Admin::WorldEventFeedController < Admin::ApplicationController
   private
 
   def settings_params
-    params.require(:world_event_setting).permit(:target_events_per_minute, :simulator_enabled, :visible)
+    params.require(:world_event_setting).permit(:target_events_per_minute, :simulator_enabled)
   end
 
   def build_event_data(event_type)

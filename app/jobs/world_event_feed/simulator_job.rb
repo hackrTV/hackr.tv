@@ -10,7 +10,7 @@ module WorldEventFeed
     queue_as :default
 
     def perform
-      return unless WorldEventSetting.simulator_enabled? && WorldEventSetting.visible?
+      return unless WorldEventSetting.simulator_enabled? && SitePart.enabled?(:feed)
 
       target = WorldEventSetting.target_rate
       organic_rate = Publisher.current_organic_rate

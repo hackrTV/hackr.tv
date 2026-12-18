@@ -33,8 +33,8 @@ minutes: 12
    `UNKNOWN COMMAND`.
 5. The admin nav lists every section (Dashboard, Music/, Logs, Codex,
    Handbook/, Streams, PulseWire, Emotes, Uplink, Grid/, Hackrs, Meta/ —
-   Errors / Red Flags / Analytics / Overlays / World Feed / Redirects /
-   Test Guide — and `[<] EXIT`; no arrow glyphs anywhere in the chrome).
+   Errors / Red Flags / Analytics / Overlays / World Feed / Parts /
+   Redirects / Test Guide — and `[<] EXIT`; no arrow glyphs anywhere in the chrome).
    Hover each dropdown (the Grid menu fits a 900px-tall window and
    scrolls when it doesn't; Meta opens inward), then click through each
    top item once. → Every index page renders without error, and the
@@ -77,3 +77,26 @@ minutes: 12
    `/root/grid_breach_sandbox/new` bounces to `/root` with an `[ERR] DEV
    TOOLS DISABLED` reply under the bar. Confirm the expectation matches
    the environment (ON locally, OFF in prod).
+9. Site parts: Meta/ → Parts (`/root/site_parts`, `parts` at any Meta
+   prompt). → A console ledger of the fourteen switchable parts of the
+   public site (hackr.fm, VIDZ, Schedule, The Codex, Hackr Handbook,
+   Hackr Logs, Code, Timeline, The WIRE, Uplink, THE PULSE GRID,
+   TACTICAL GRID, World Feed, Terminal): `[NN] · title over slug and
+   what it covers · OPEN (green) / ADMINS ONLY (red) · [HISTORY]
+   [CLOSE] / [OPEN]`, with the open / admins-only counts in the ON
+   RECORD row. Keep a logged-out browser on `/codex`. `[CLOSE]` The
+   Codex (a confirm asks first). → `[OK] The Codex closed to everyone
+   but admins.`; the row reads ADMINS ONLY with `[OPEN]`. Reload the
+   logged-out `/codex`. → "THE CODEX will open soon" inside the normal
+   site chrome; as the OPERATIVE the same; as admin the codex renders
+   under the amber ADMIN PREVIEW banner. `[OPEN]` it again. → The
+   logged-out reload is the codex, and the admin's banner is gone. (Until
+   the nav follows the switches, a closed part's menu entries stay and
+   lead to the coming-soon page.) `[HISTORY]` on the row. → The two
+   flips as UPDATE rows, `enabled: true > false` then `false > true`,
+   naming you under BY; no `[EDIT]` on this history, `back` returns to
+   the ledger. TACTICAL GRID while THE PULSE GRID is closed: `[OPEN]`
+   it. → Its row reads `ADMINS ONLY · VIA GRID` and `/grid/1337` stays
+   closed to non-admins until the grid itself is opened; `[CLOSE]` it
+   again to leave things as they were. Home, login / registration /
+   identity and `/root` have no row: they are always on.

@@ -19,6 +19,7 @@ RSpec.describe "ApplicationController redirects", type: :request do
       end
 
       it "returns unauthorized for invalid Bearer token" do
+        SitePart.set!(:wire, true) # a closed part answers 403 before the login check
         post "/api/pulses",
           params: {content: "Test pulse"},
           headers: {"Authorization" => "Bearer somealias:invalid_token"},

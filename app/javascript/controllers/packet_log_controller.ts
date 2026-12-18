@@ -195,6 +195,11 @@ export default class extends Controller<HTMLElement> {
     const end = fragment.querySelector('template[data-log-end]')
     end?.remove()
     const packets = Array.from(fragment.querySelectorAll<HTMLElement>('.packet'))
+    // Not a log page (the coming-soon page of a closed Uplink): stop paging.
+    if (!end && packets.length === 0) {
+      this.topTarget.dataset.more = 'false'
+      return
+    }
     packets.forEach(packet => this.history.add(packet.id))
 
     const follower = this.topTarget.nextElementSibling
@@ -251,6 +256,10 @@ export default class extends Controller<HTMLElement> {
     const end = fragment.querySelector('template[data-log-end]')
     end?.remove()
     const packets = Array.from(fragment.querySelectorAll<HTMLElement>('.packet'))
+    if (!end && packets.length === 0) {
+      this.bottomTarget.dataset.more = 'false'
+      return
+    }
     packets.forEach(packet => this.history.add(packet.id))
     this.bottomTarget.before(fragment)
     packets.forEach(packet => this.regroup(packet))

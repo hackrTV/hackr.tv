@@ -23,24 +23,24 @@ Rails.application.routes.draw do
     the-pulse-grid]
 
   %w[thecyberpulse xeraen].each do |artist_slug|
-    scope artist_slug, defaults: {artist_slug: artist_slug} do
+    scope artist_slug, defaults: {artist_slug: artist_slug, site_part: "music"} do
       get "/", to: "artist_pages##{artist_slug}_landing"
       get "bio", to: "artist_pages##{artist_slug}_bio"
     end
   end
-  scope "thecyberpulse", defaults: {artist_slug: "thecyberpulse"} do
+  scope "thecyberpulse", defaults: {artist_slug: "thecyberpulse", site_part: "vidz"} do
     get "vidz", to: "artist_catalog#vidz"
     get "vidz/:id", to: "artist_catalog#vidz_show"
   end
 
-  get "wavelength-zero", to: "artist_pages#wavelength_zero", defaults: {artist_slug: "wavelength-zero"}
+  get "wavelength-zero", to: "artist_pages#wavelength_zero", defaults: {artist_slug: "wavelength-zero", site_part: "music"}
 
   (artist_slugs - %w[thecyberpulse xeraen wavelength-zero]).each do |artist_slug|
-    get artist_slug, to: "band_profiles#show", defaults: {artist_slug: artist_slug}
+    get artist_slug, to: "band_profiles#show", defaults: {artist_slug: artist_slug, site_part: "music"}
   end
 
   artist_slugs.each do |artist_slug|
-    scope artist_slug, defaults: {artist_slug: artist_slug} do
+    scope artist_slug, defaults: {artist_slug: artist_slug, site_part: "music"} do
       get "releases", to: "artist_catalog#releases"
       get "releases/:id", to: "artist_catalog#release"
       get "trackz/:id", to: "artist_catalog#track"
@@ -48,11 +48,11 @@ Rails.application.routes.draw do
   end
 
   # Sector X — Hotwire (migrated Phase 4)
-  get "sector/x", to: "artist_pages#sector_x", as: :sector_x
+  get "sector/x", to: "artist_pages#sector_x", as: :sector_x, defaults: {site_part: "music"}
 
   # Legacy routes for backward compatibility (redirects to new paths)
-  get "trackz", to: "tracks#legacy_redirect", as: :legacy_tracks
-  get "trackz/:id", to: "tracks#legacy_redirect_show", as: :legacy_track
+  get "trackz", to: "tracks#legacy_redirect", as: :legacy_tracks, defaults: {site_part: "music"}
+  get "trackz/:id", to: "tracks#legacy_redirect_show", as: :legacy_track, defaults: {site_part: "music"}
 
   # THE PULSE GRID routes. Terminal (/grid, Phase 6a), tactical
   # (/grid/1337, Phase 6b–6d), and auth + account pages (Phase 2) are all
@@ -60,13 +60,13 @@ Rails.application.routes.draw do
   # names for verify/reset/confirm are load-bearing — GridMailer builds
   # email links with them.
   scope "grid" do
-    get "/", to: "grid/game#show", as: :grid
-    post "commands", to: "grid/commands#create", as: :grid_commands
+    get "/", to: "grid/game#show", as: :grid, defaults: {site_part: "grid"}
+    post "commands", to: "grid/commands#create", as: :grid_commands, defaults: {site_part: "grid"}
     # Tactical surface — Hotwire (migrated Phase 6b–6d).
-    get "1337", to: "grid/tactical#show", as: :grid_tactical
-    get "1337/tabs/:tab", to: "grid/tactical_tabs#show", as: :grid_tactical_tab
-    get "1337/panels/:panel", to: "grid/tactical_panels#show", as: :grid_tactical_panel
-    get "1337/map", to: "grid/tactical_map#show", as: :grid_tactical_map
+    get "1337", to: "grid/tactical#show", as: :grid_tactical, defaults: {site_part: "tactical"}
+    get "1337/tabs/:tab", to: "grid/tactical_tabs#show", as: :grid_tactical_tab, defaults: {site_part: "tactical"}
+    get "1337/panels/:panel", to: "grid/tactical_panels#show", as: :grid_tactical_panel, defaults: {site_part: "tactical"}
+    get "1337/map", to: "grid/tactical_map#show", as: :grid_tactical_map, defaults: {site_part: "tactical"}
 
     scope module: :grid do
       get "login", to: "sessions#new", as: :grid_login
@@ -101,12 +101,12 @@ Rails.application.routes.draw do
   end
 
   # Vault (promoted from /fm/pulse-vault) — Hotwire (migrated Phase 4)
-  get "vault", to: "vault#show", as: :vault
+  get "vault", to: "vault#show", as: :vault, defaults: {site_part: "music"}
   get "fm/pulse-vault", to: redirect("/vault")
   get "pulse-vault", to: redirect("/vault")
 
   # hackr.fm routes — Hotwire (migrated Phase 4)
-  scope "fm" do
+  scope "fm", defaults: {site_part: "music"} do
     get "/", to: "fm#show", as: :fm
     get "releases", to: "fm#releases", as: :fm_releases
     get "radio", to: "radio#show", as: :fm_radio
@@ -119,22 +119,22 @@ Rails.application.routes.draw do
   end
 
   # Fracture Network roster — Hotwire (migrated Phase 4)
-  scope "f" do
+  scope "f", defaults: {site_part: "music"} do
     get "net", to: "bands#index", as: :f_net
   end
   get "fnet", to: redirect("/f/net")
 
   # Shared playlist - public — Hotwire (migrated Phase 4)
-  get "shared/:token", to: "shared_playlists#show", as: :shared_playlist
+  get "shared/:token", to: "shared_playlists#show", as: :shared_playlist, defaults: {site_part: "music"}
 
   # HackrLogs (blog) routes — Hotwire (migrated Phase 1)
-  scope "logs" do
+  scope "logs", defaults: {site_part: "logs"} do
     get "/", to: "logs#index", as: :hackr_logs
     get ":id", to: "logs#show", as: :hackr_log
   end
 
   # Code browser routes — Hotwire (migrated Phase 1)
-  scope "code" do
+  scope "code", defaults: {site_part: "code"} do
     get "/", to: "code#index", as: :code
     get ":repo", to: "code#show", as: :code_repo
     get ":repo/tree/*path", to: "code#tree", as: :code_tree, format: false
@@ -142,32 +142,32 @@ Rails.application.routes.draw do
   end
 
   # Timeline route — Hotwire (migrated Phase 1)
-  get "timeline", to: "timeline#show", as: :timeline
+  get "timeline", to: "timeline#show", as: :timeline, defaults: {site_part: "timeline"}
 
   # Grid meta pages — Hotwire (migrated Phase 6e). Read-only browsers;
   # mutations stay terminal commands.
-  get "achievements", to: "grid/meta#achievements", as: :achievements
-  get "missions", to: "grid/meta#missions", as: :missions
-  get "schematics", to: "grid/meta#schematics", as: :schematics
-  get "loadout", to: "grid/meta#loadout", as: :loadout
+  get "achievements", to: "grid/meta#achievements", as: :achievements, defaults: {site_part: "grid"}
+  get "missions", to: "grid/meta#missions", as: :missions, defaults: {site_part: "grid"}
+  get "schematics", to: "grid/meta#schematics", as: :schematics, defaults: {site_part: "grid"}
+  get "loadout", to: "grid/meta#loadout", as: :loadout, defaults: {site_part: "grid"}
   get "gear", to: redirect("/loadout")
-  get "deck", to: "grid/meta#deck", as: :deck_page
-  get "transit", to: "grid/meta#transit", as: :transit_page
+  get "deck", to: "grid/meta#deck", as: :deck_page, defaults: {site_part: "grid"}
+  get "transit", to: "grid/meta#transit", as: :transit_page, defaults: {site_part: "grid"}
 
   # Stream schedule — Hotwire (migrated Phase 1)
-  get "schedule", to: "schedule#show", as: :streams_schedule
+  get "schedule", to: "schedule#show", as: :streams_schedule, defaults: {site_part: "schedule"}
 
   # World Event Feed — Hotwire (migrated Phase 3)
-  get "feed", to: "feed#show", as: :world_feed
+  get "feed", to: "feed#show", as: :world_feed, defaults: {site_part: "feed"}
 
   # Codex (wiki) routes — Hotwire (migrated Phase 1)
-  scope "codex" do
+  scope "codex", defaults: {site_part: "codex"} do
     get "/", to: "codex#index", as: :codex
     get ":slug", to: "codex#show", as: :codex_entry
   end
 
   # Handbook (practical docs for GridHackr users) — Hotwire (migrated Phase 1)
-  scope "handbook" do
+  scope "handbook", defaults: {site_part: "handbook"} do
     get "/", to: "handbook#index", as: :handbook
     get ":slug", to: "handbook#show", as: :handbook_article
   end
@@ -180,7 +180,7 @@ Rails.application.routes.draw do
   # PulseWire routes — Hotwire (migrated Phase 3). The pulse/:id page and
   # the pulses/* form endpoints are declared before :username so the
   # profile glob can't swallow them.
-  scope "wire" do
+  scope "wire", defaults: {site_part: "wire"} do
     get "/", to: "wire#index", as: :wire
     post "pulses", to: "wire/pulses#create", as: :wire_pulses
     delete "pulses/:id", to: "wire/pulses#destroy", as: :wire_destroy_pulse
@@ -198,7 +198,7 @@ Rails.application.routes.draw do
   # reconnect-recovery frame reload; packets are the form/moderation flow.
   # External tools (relay + synthia) read via LiveChatChannel and post
   # via /api/admin/uplink/send_packet.
-  scope "uplink" do
+  scope "uplink", defaults: {site_part: "uplink"} do
     get "/", to: "uplink#show", as: :uplink
     get "popout", to: "uplink#popout", as: :uplink_popout
     get "log", to: "uplink#log", as: :uplink_log
@@ -243,25 +243,25 @@ Rails.application.routes.draw do
   end
 
   # Terminal SSH access credentials page
-  get "terminal", to: "terminal#index", as: :terminal
+  get "terminal", to: "terminal#index", as: :terminal, defaults: {site_part: "terminal"}
 
   # API routes (for SPA)
   namespace :api, defaults: {format: :json} do
-    resources :artists, only: %i[index show] do
+    resources :artists, only: %i[index show], defaults: {site_part: "music"} do
       resources :tracks, only: [:index]
       member do
         post :bio_viewed
       end
     end
-    resources :tracks, only: %i[index show] do
+    resources :tracks, only: %i[index show], defaults: {site_part: "music"} do
       member do
         post :play_credit
       end
     end
-    get "radio_stations", to: "radio#index"
-    get "radio_stations/:id/playlists", to: "radio#station_playlists"
-    post "radio_stations/:id/tune_in", to: "radio#tune_in"
-    post "artists/:artist_slug/vods/:id/watch", to: "hackr_streams#watch"
+    get "radio_stations", to: "radio#index", defaults: {site_part: "music"}
+    get "radio_stations/:id/playlists", to: "radio#station_playlists", defaults: {site_part: "music"}
+    post "radio_stations/:id/tune_in", to: "radio#tune_in", defaults: {site_part: "music"}
+    post "artists/:artist_slug/vods/:id/watch", to: "hackr_streams#watch", defaults: {site_part: "vidz"}
 
     # Grid API routes. The SPA's per-tab JSON loaders are retired
     # (Phase 7); what stays is the programmatic client surface (login +
@@ -271,17 +271,17 @@ Rails.application.routes.draw do
     get "grid/current_hackr", to: "grid#current_hackr_info"
     post "grid/login", to: "grid#login"
     delete "grid/disconnect", to: "grid#disconnect"
-    post "grid/command", to: "grid#command"
+    post "grid/command", to: "grid#command", defaults: {site_part: "grid"}
     post "grid/debit", to: "grid#debit"
 
     # Playlists API routes
-    resources :playlists do
+    resources :playlists, defaults: {site_part: "music"} do
       post "reorder", on: :member
       resources :tracks, controller: "playlist_tracks", only: %i[create destroy]
     end
 
     # PulseWire API routes
-    resources :pulses, only: %i[index show create destroy] do
+    resources :pulses, only: %i[index show create destroy], defaults: {site_part: "wire"} do
       post "pulse_drop", on: :member
       post "echo", to: "echoes#create"
       get "echoes", to: "echoes#index"
@@ -290,8 +290,8 @@ Rails.application.routes.draw do
     end
 
     # Public WIRE profile + pin ordering
-    get "profiles/:alias", to: "profiles#show", constraints: {alias: /[^\/]+/}
-    patch "profile/pins", to: "pulse_pins#reorder"
+    get "profiles/:alias", to: "profiles#show", constraints: {alias: /[^\/]+/}, defaults: {site_part: "wire"}
+    patch "profile/pins", to: "pulse_pins#reorder", defaults: {site_part: "wire"}
 
     # Overlay API — the HUD app's data surface (player writes now-playing)
     post "overlay/now-playing", to: "overlay#set_now_playing"
@@ -299,7 +299,7 @@ Rails.application.routes.draw do
     get "overlay/alerts/pending", to: "overlay#alerts_pending"
 
     # World Event Feed (public)
-    get "world_events", to: "world_events#index"
+    get "world_events", to: "world_events#index", defaults: {site_part: "feed"}
 
     # Error reporting (frontend JS errors)
     post "error_report", to: "error_reports#create"
@@ -678,6 +678,14 @@ Rails.application.routes.draw do
 
     resources :redirects
 
+    # Site parts — the public site's switches (SitePart, SiteGate)
+    resources :site_parts, only: [:index] do
+      member do
+        post :toggle
+        get :history
+      end
+    end
+
     # Emotes — admin-managed :slug: images rendered in Uplink + WIRE text
     resources :emotes do
       member do
@@ -734,7 +742,7 @@ Rails.application.routes.draw do
   # Any other artist in the DB gets the profile + catalog routes the
   # static artist_slugs list declares at the top (a profile without a
   # BandProfile::CONFIG entry is the Coming Soon screen).
-  scope ":artist_slug", constraints: ->(req) { Artist.exists?(slug: req.path_parameters[:artist_slug]) } do
+  scope ":artist_slug", constraints: ->(req) { Artist.exists?(slug: req.path_parameters[:artist_slug]) }, defaults: {site_part: "music"} do
     get "/", to: "band_profiles#show"
     get "releases", to: "artist_catalog#releases"
     get "releases/:id", to: "artist_catalog#release"

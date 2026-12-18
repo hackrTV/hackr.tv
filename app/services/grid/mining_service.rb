@@ -41,7 +41,12 @@ module Grid
 
       # 2 & 3. Stream presence bonus + chat bonus (only when stream is live)
       if stream_live && live_channel
-        present_hackr_ids = GridUplinkPresence.valid.in_channel(live_channel).pluck(:grid_hackr_id)
+        # Watching the stream counts whether or not the Uplink part is open.
+        watching_hackr_ids = HackrWatchSession.open_sessions
+          .where(last_heartbeat_at: HackrWatchSession::STALE_AFTER.ago..)
+          .where.not(grid_hackr_id: UserPunishment.active.blackouts.select(:grid_hackr_id))
+          .pluck(:grid_hackr_id)
+        present_hackr_ids = GridUplinkPresence.valid.in_channel(live_channel).pluck(:grid_hackr_id) | watching_hackr_ids
 
         if present_hackr_ids.any?
           rigs_for_present = GridMiningRig

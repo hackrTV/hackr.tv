@@ -30,7 +30,9 @@ RSpec.describe "Admin world event feed", type: :request do
     expect(response).to have_http_status(:ok)
     expect(body).to be_console_clean
     expect(body).to include("// STATUS //", "SIMULANTS", "// SETTINGS //", "// MANUAL PUBLISH //", "// RECENT EVENTS //")
-    expect(body).to include('name="world_event_setting[target_events_per_minute]"', 'name="world_event_setting[simulator_enabled]"', 'name="world_event_setting[visible]"')
+    expect(body).to include('name="world_event_setting[target_events_per_minute]"', 'name="world_event_setting[simulator_enabled]"')
+    expect(body).not_to include('name="world_event_setting[visible]"')
+    expect(body).to include("HIDDEN", '<a class="console-link" href="/root/site_parts">[&gt;] PARTS</a>')
     expect(body).to include('name="event_type"', 'name="hackr_alias"', 'name="message"', 'name="mission_name"', '<option value="ghostwire">ghostwire</option>')
     expect(body).to include("@ghostwire", "SIM")
     expect(body).not_to include("[FEED]")
@@ -40,9 +42,9 @@ RSpec.describe "Admin world event feed", type: :request do
   it "saves the settings and publishes an event as SYSTEM" do
     log_in!(admin)
 
-    patch "/root/world_event_feed/settings", params: {world_event_setting: {target_events_per_minute: "20", simulator_enabled: "0", visible: "1"}}
+    patch "/root/world_event_feed/settings", params: {world_event_setting: {target_events_per_minute: "20", simulator_enabled: "0"}}
     expect(response).to redirect_to("/root/world_event_feed")
-    expect(WorldEventSetting.current).to have_attributes(target_events_per_minute: 20, simulator_enabled: false, visible: true)
+    expect(WorldEventSetting.current).to have_attributes(target_events_per_minute: 20, simulator_enabled: false)
 
     post "/root/world_event_feed/publish", params: {event_type: "manual", hackr_alias: "", message: "the grid hums"}
     follow_redirect!

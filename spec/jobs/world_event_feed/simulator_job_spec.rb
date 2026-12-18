@@ -9,7 +9,8 @@ RSpec.describe WorldEventFeed::SimulatorJob do
   end
 
   before do
-    WorldEventSetting.create!(target_events_per_minute: 12, simulator_enabled: true, visible: true)
+    WorldEventSetting.create!(target_events_per_minute: 12, simulator_enabled: true)
+    SitePart.set!(:feed, true)
   end
 
   describe "#perform" do
@@ -22,8 +23,8 @@ RSpec.describe WorldEventFeed::SimulatorJob do
       expect { described_class.new.perform }.not_to change { WorldEvent.count }
     end
 
-    it "skips when feed is not visible" do
-      WorldEventSetting.current.update!(visible: false)
+    it "skips when the feed part is closed" do
+      SitePart.set!(:feed, false)
       expect { described_class.new.perform }.not_to change { WorldEvent.count }
     end
 

@@ -2,11 +2,11 @@ require "rails_helper"
 
 RSpec.describe WorldEventFeedChannel, type: :channel do
   before do
-    WorldEventSetting.create!(target_events_per_minute: 12, simulator_enabled: true, visible: true)
+    SitePart.set!(:feed, true)
   end
 
   describe "#subscribed when visible" do
-    before { stub_connection }
+    before { stub_connection current_hackr: nil }
 
     it "streams from world_event_feed" do
       subscribe
@@ -47,7 +47,7 @@ RSpec.describe WorldEventFeedChannel, type: :channel do
 
   describe "#subscribed when hidden" do
     before do
-      WorldEventSetting.current.update!(visible: false)
+      SitePart.set!(:feed, false)
     end
 
     it "rejects anonymous subscriptions" do

@@ -1,9 +1,11 @@
 <% title = @preview_title || "THE PULSE GRID" %>
 <% content_for :title, "#{title} — hackr.tv" %>
+<%# A frame request gets no frame back: make Turbo visit this page instead of "Content missing". %>
+<% content_for :head, tag.meta(name: "turbo-visit-control", content: "reload") if turbo_frame_request? %>
 
-<%# Admin-preview coming-soon page (AdminPreview concern) — rendered in
-    place for non-admins while a surface is gated ahead of public
-    rollout. Reuses the grid coming-soon styling (grid_game.css). %>
+<%# Coming-soon page (SiteGate) — rendered in place for non-admins
+    while the route's site part is closed. Reuses the grid coming-soon
+    styling (grid_game.css). %>
 <div class="grid-coming-soon">
   <div class="grid-coming-soon-frame">╔══════════════════════════════════════╗</div>
   <h1 class="grid-coming-soon-title"><%= title %></h1>

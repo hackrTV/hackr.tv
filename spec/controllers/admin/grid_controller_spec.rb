@@ -117,9 +117,9 @@ RSpec.describe Admin::GridController, type: :controller do
       session[:grid_hackr_id] = nil
     end
 
-    it "redirects unauthenticated users to grid" do
+    it "redirects unauthenticated users to login" do
       get :index
-      expect(response).to redirect_to(grid_path)
+      expect(response).to redirect_to(grid_login_path)
     end
 
     it "redirects regular users to grid" do

@@ -6,7 +6,6 @@
 #  id                       :integer          not null, primary key
 #  simulator_enabled        :boolean          default(TRUE), not null
 #  target_events_per_minute :integer          default(12), not null
-#  visible                  :boolean          default(FALSE), not null
 #  created_at               :datetime         not null
 #  updated_at               :datetime         not null
 #
@@ -56,17 +55,6 @@ RSpec.describe WorldEventSetting do
   describe ".simulator_enabled?" do
     it "returns true by default" do
       expect(WorldEventSetting.simulator_enabled?).to be true
-    end
-  end
-
-  describe ".visible?" do
-    it "returns false by default" do
-      expect(WorldEventSetting.visible?).to be false
-    end
-
-    it "returns true when set" do
-      WorldEventSetting.current.update!(visible: true)
-      expect(WorldEventSetting.visible?).to be true
     end
   end
 end

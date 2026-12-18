@@ -21,6 +21,7 @@ RSpec.describe "Grid meta pages", type: :request do
   end
 
   it "requires login on every meta page" do
+    SitePart.set!(:grid, true)
     %w[/achievements /missions /schematics /loadout /deck /transit].each do |path|
       get path
       expect(response).to have_http_status(:redirect), "expected #{path} to redirect anonymous"

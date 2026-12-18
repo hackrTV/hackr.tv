@@ -9,7 +9,13 @@ The classic terminal surface. Operative account, tutorial completed.
 
 ## Steps — gate + basics
 
-1. Visit `/grid` WITHOUT the `pulse_grid` grant (fresh account). →
+1. The switch comes first: while THE PULSE GRID is ADMINS ONLY on
+   `/root/site_parts`, `/grid` is the coming-soon page for everyone but
+   admins, logged out included (no bounce to login), and admins play
+   under the ADMIN PREVIEW banner. `[OPEN]` it for the rest of this
+   guide. Then visit `/grid` logged out. → Redirect to login. And
+   WITHOUT the `pulse_grid` grant (an account that skipped the
+   tutorial; a first login starts it and grants the grid). →
    Coming-soon gate, not the game.
 2. As the operative: `/grid`. → Welcome block + current room description
    (inline look) + command input with focus.

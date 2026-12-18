@@ -29,6 +29,7 @@ RSpec.describe "Admin chrome", type: :request do
     expect(body).to include('href="/">[&lt;] EXIT</a>') # console tag, not a fallback ← glyph
     expect(body[%r{<nav class="admin-nav".*?</nav>}m]).not_to match(/[←→▾⚑]/)
     expect(body.scan('class="admin-nav-dropdown-menu"').size).to eq(4)
+    expect(body).to include('<a class="cyan-168-text" href="/root/site_parts">Parts</a>')
   end
 
   it "lights the dashboard item on /root and nothing else" do

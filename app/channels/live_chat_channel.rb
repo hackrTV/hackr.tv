@@ -17,6 +17,11 @@ class LiveChatChannel < ApplicationCable::Channel
   end
 
   def subscribed
+    unless SitePart.open_for?(:uplink, current_hackr)
+      reject
+      return
+    end
+
     @channel_slug = params[:chat_channel]
 
     # Validate channel exists and is accessible
