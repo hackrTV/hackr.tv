@@ -288,9 +288,9 @@ RSpec.describe GridAuthentication, type: :controller do
     end
 
     context "when no hackr is logged in" do
-      it "redirects to grid path" do
+      it "redirects to the login page" do
         get :admin_only
-        expect(response).to redirect_to(grid_path)
+        expect(response).to redirect_to(grid_login_path)
       end
     end
   end

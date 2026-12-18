@@ -30,6 +30,9 @@ stay terminal commands.
    mission turn-in (or accept one). → The completion toast fires AND
    the missions page content refreshes itself (frame reload on the
    mission signal) — the new state appears without a manual reload.
-8. All six pages require login (logged-out browser → redirect) and the
-   `pulse_grid` grant (fresh account pre-grant → "will open soon").
+8. All six pages sit behind THE PULSE GRID switch (`/root/site_parts`:
+   while it is ADMINS ONLY every non-admin, logged out included, gets
+   "will open soon"); with it open they require login (logged-out
+   browser → redirect) and the `pulse_grid` grant (account without the
+   grant → "will open soon").
 9. Player invariant: audio keeps playing across all six.

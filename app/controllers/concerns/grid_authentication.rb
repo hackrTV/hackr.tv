@@ -164,7 +164,7 @@ module GridAuthentication
     return if admin_hackr?
 
     flash[:error] = "Access denied. Admin privileges required."
-    redirect_to grid_path(no_layout: params[:no_layout])
+    redirect_to logged_in? ? grid_path(no_layout: params[:no_layout]) : grid_login_path(no_layout: params[:no_layout])
   end
 
   def require_logout

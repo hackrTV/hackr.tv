@@ -12,6 +12,7 @@ RSpec.describe "Api::PulsePins", type: :request do
 
   describe "POST /api/pulses/:pulse_id/pin" do
     it "requires login" do
+      SitePart.set!(:wire, true) # a closed part answers 403 before the login check
       post "/api/pulses/#{pulse.id}/pin"
       expect(response).to have_http_status(:unauthorized)
     end

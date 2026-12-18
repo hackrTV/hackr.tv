@@ -29,6 +29,7 @@ RSpec.describe "Grid game pages", type: :request do
 
   describe "GET /grid" do
     it "requires login" do
+      SitePart.set!(:grid, true)
       get "/grid"
 
       expect(response).to have_http_status(:redirect)
@@ -66,6 +67,7 @@ RSpec.describe "Grid game pages", type: :request do
 
   describe "POST /grid/commands" do
     it "requires login" do
+      SitePart.set!(:grid, true)
       post "/grid/commands", params: {input: "look"}
 
       expect(response).to have_http_status(:redirect)

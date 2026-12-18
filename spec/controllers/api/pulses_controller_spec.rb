@@ -11,17 +11,6 @@ RSpec.describe Api::PulsesController, type: :controller do
   describe "GET #index" do
     before { session[:grid_hackr_id] = admin_hackr.id }
 
-    context "when anonymous (admin preview)" do
-      it "returns 403 forbidden" do
-        session.delete(:grid_hackr_id)
-
-        get :index, format: :json
-
-        expect(response).to have_http_status(:forbidden)
-        expect(JSON.parse(response.body)["error"]).to include("not opened")
-      end
-    end
-
     context "as an admin viewer" do
       it "returns active pulses" do
         create(:pulse, grid_hackr: hackr)
@@ -416,9 +405,8 @@ RSpec.describe Api::PulsesController, type: :controller do
     end
 
     context "when authenticated as non-admin" do
-      # While the admin preview is on, non-admins are stopped by the
-      # preview gate (same 403, different message); the require_admin
-      # moderation gate resumes as the blocker when the preview lifts.
+      # The site gate reads the route's part, which a controller spec
+      # never sets, so the blocker here is require_admin's moderation gate.
       let(:non_admin) { create(:grid_hackr) }
 
       before { session[:grid_hackr_id] = non_admin.id }
@@ -430,7 +418,7 @@ RSpec.describe Api::PulsesController, type: :controller do
 
         expect(response).to have_http_status(:forbidden)
         json = JSON.parse(response.body)
-        expect(json["error"]).to include("not opened")
+        expect(json["error"]).to eq("Admin access required")
       end
 
       it "does not pulse-drop the pulse" do

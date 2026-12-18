@@ -88,6 +88,7 @@ module Admin::ConsoleHelper
       ["ERRORS", :admin_error_groups_path, "Errors", "Error groups from the telemetry DB"],
       ["FLAGS", :admin_data_audit_flags_path, "Red flags", "Data audit findings"],
       ["ANALYTICS", :admin_analytics_dashboard_path, "Analytics", "Page views, vitals and tunes"],
+      ["PARTS", :admin_site_parts_path, "Site parts", "Open or close each part of the public site"],
       ["GUIDE", :admin_test_guide_path, "Test guide", "The manual test articles"],
       ["RUNS", :admin_test_runs_path, "Test runs", "Recorded test runs"]
     ]

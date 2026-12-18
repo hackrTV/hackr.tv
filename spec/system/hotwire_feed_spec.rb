@@ -3,7 +3,7 @@ require "rails_helper"
 # Phase 3: world feed terminal — typed initial render + live appends via
 # the Publisher's dual-publish.
 RSpec.describe "Hotwire world feed", type: :system do
-  before { WorldEventSetting.current.update!(visible: true) }
+  before { SitePart.set!(:feed, true) }
 
   it "types the initial events" do
     WorldEvent.create!(event_type: "hackr_registered", hackr_alias: "GhostWire", data: {})
@@ -30,11 +30,12 @@ RSpec.describe "Hotwire world feed", type: :system do
     expect(page.evaluate_script("window.__turbo_marker")).to eq(true)
   end
 
-  it "hides the feed from non-admins when not visible" do
-    WorldEventSetting.current.update!(visible: false)
+  it "shows non-admins the coming-soon page while the feed is closed" do
+    SitePart.set!(:feed, false)
 
     visit "/feed"
 
-    expect(page).to have_current_path("/")
+    expect(page).to have_content("will open soon")
+    expect(page).to have_no_content("HACKR.TV // WORLD FEED")
   end
 end

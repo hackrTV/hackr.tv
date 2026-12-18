@@ -29,6 +29,8 @@ RSpec.describe "Grid tactical pages", type: :request do
 
   describe "GET /grid/1337" do
     it "requires login" do
+      SitePart.set!(:grid, true)
+      SitePart.set!(:tactical, true)
       get "/grid/1337"
 
       expect(response).to have_http_status(:redirect)

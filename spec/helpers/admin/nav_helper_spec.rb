@@ -37,6 +37,7 @@ RSpec.describe Admin::NavHelper, type: :helper do
       "/root/analytics" => :meta,
       "/root/overlays/alerts" => :meta,
       "/root/world_event_feed" => :meta,
+      "/root/site_parts/wire/history" => :meta,
       "/root/redirects/new" => :meta,
       "/root/test_guide/40_admin_access" => :meta,
       "/root/test_runs/2" => :meta

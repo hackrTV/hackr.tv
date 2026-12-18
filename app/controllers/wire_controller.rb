@@ -11,8 +11,6 @@
 # the first paint is already the chosen shell: MUTT mode is a second
 # render of the feed (wire/_mutt — index + pager, no page chrome).
 class WireController < ApplicationController
-  admin_preview! title: "The WIRE"
-
   PER_PAGE = 50
   PROFILE_PER_PAGE = 100
 

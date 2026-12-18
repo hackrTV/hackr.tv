@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_12_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_120100) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -1331,6 +1331,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_12_160000) do
     t.index ["emailable_type", "emailable_id"], name: "index_sent_emails_on_emailable"
   end
 
+  create_table "site_parts", force: :cascade do |t|
+    t.string "slug", null: false
+    t.boolean "enabled", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_site_parts_on_slug", unique: true
+  end
+
   create_table "terminal_events", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "event_type", null: false
@@ -1420,7 +1428,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_12_160000) do
     t.boolean "simulator_enabled", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "visible", default: false, null: false
   end
 
   create_table "world_event_simulants", force: :cascade do |t|

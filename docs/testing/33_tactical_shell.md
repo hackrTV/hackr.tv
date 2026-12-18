@@ -9,8 +9,12 @@ Operative with `tactical_grid`. This is the primary play surface.
 
 ## Steps — gate + shell
 
-1. Without `tactical_grid` (fresh account): `/grid/1337`. → Coming-soon
-   gate.
+1. The switches come first: `/grid/1337` needs both THE PULSE GRID and
+   TACTICAL GRID open on `/root/site_parts`; while either is ADMINS
+   ONLY it is the "TACTICAL GRID will open soon" page for everyone but
+   admins, logged out included. Open both for the rest of this guide.
+   Then without `tactical_grid` (fresh account): `/grid/1337`. →
+   Coming-soon gate.
 2. As operative: `/grid/1337`. → Fixed-grid layout: top bar (clearance
    CL badge + compact vitals), zone map, room/output log, command
    input, status-tab rail, room-flags strip (context handles for

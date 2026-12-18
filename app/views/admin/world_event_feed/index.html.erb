@@ -1,8 +1,8 @@
 <%# /root/world_event_feed — the World Event Feed's controls as a console
     screen (2026-10-31; root_console.css): bar (SIMULATOR ON / HIDDEN
     badges), // STATUS // tiles (organic rate, target, totals,
-    simulants), // SETTINGS // (target rate, simulator, visibility — PATCH
-    settings), // MANUAL PUBLISH // (an event as a simulant or SYSTEM —
+    simulants), // SETTINGS // (target rate, simulator — PATCH settings;
+    who sees the feed is the feed part on /root/site_parts), // MANUAL PUBLISH // (an event as a simulant or SYSTEM —
     POST publish), // RECENT EVENTS // the last 50 (time · type · message
     over the alias · SIM / ORG), destinations, the > prompt. Assigns:
     @settings, @recent_events, @simulants, @organic_rate, @total_events,
@@ -11,7 +11,7 @@
 <div class="console console--root" data-controller="terminal" data-boot="done" data-terminal-autofocus-value="false">
   <%= render layout: "admin/console/bar", locals: {title: "WORLD FEED", sub: "ROOT · STREAMS · /root/world_event_feed"} do %>
     <%= root_badge(@settings.simulator_enabled? ? "SIMULATOR ON" : "SIMULATOR OFF", @settings.simulator_enabled? ? :live : :warn) %>
-    <% unless @settings.visible? %><%= root_badge("HIDDEN", :warn) %><% end %>
+    <% unless SitePart.enabled?(:feed) %><%= root_badge("HIDDEN", :warn) %><% end %>
     <%= link_to "[>] FEED", world_feed_path, class: "console-bar-link" %>
   <% end %>
   <%= render "admin/console/flash" %>
@@ -30,9 +30,8 @@
     <div class="console-rule"><span>// SETTINGS //</span></div>
     <div class="console-status">
       <%= f.rc_number_field :target_events_per_minute, label: "TARGET", width: :short, min: 1, max: 60, step: 1, hint: "events per minute the simulator tops the organic rate up to" %>
-      <%= f.rc_flags("FEED", hint: "hidden keeps /feed and the HUD's world events off for hackrs") do %>
+      <%= f.rc_flags("FEED", hint: safe_join(["the feed opens to hackrs on ", link_to("[>] PARTS", admin_site_parts_path, class: "console-link"), "; the simulator only runs while it is open"])) do %>
         <%= f.rc_check_box :simulator_enabled, label: "SIMULATOR ON" %>
-        <%= f.rc_check_box :visible, label: "VISIBLE TO HACKRS" %>
       <% end %>
     </div>
     <div class="rc-actions">

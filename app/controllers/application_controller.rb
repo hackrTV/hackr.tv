@@ -4,7 +4,7 @@ class ApplicationController < ActionController::Base
 
   include RequestAnalysis
   include GridAuthentication
-  include AdminPreview
+  include SiteGate
   include CoverUrlHelpers
   include StructuredLogging
 
@@ -12,6 +12,7 @@ class ApplicationController < ActionController::Base
 
   before_action :check_for_redirect
   before_action :check_for_domain_redirect
+  before_action :require_site_part
   before_action :set_paper_trail_whodunnit
 
   helper_method :domain_stylesheet

@@ -61,7 +61,7 @@ RSpec.describe Admin::ConsoleHelper, type: :helper do
     it "lists the numbers when there are eight or fewer, and only the tags without any" do
       expect(helper.root_prompt_hint(:meta, numbers: %w[01 02])).to include("(01 02)")
       expect(helper.root_prompt_hint(:meta)).to start_with("type a tag ")
-      expect(helper.root_prompt_hint(:meta)).to include("(errors flags analytics guide runs root)")
+      expect(helper.root_prompt_hint(:meta)).to include("(errors flags analytics parts guide runs root)")
     end
   end
 

@@ -178,7 +178,7 @@
 .flash-notice { color: var(--ok); border-color: var(--ok); background: #0c1d12; }
 .flash-success { color: var(--ok); border-color: var(--ok); background: #0c1d12; }
 
-/* --- ADMIN PREVIEW banner (controlled rollout, AdminPreview concern) ---
+/* --- ADMIN PREVIEW banner (a closed site part, SiteGate concern) ---
  * Rendered in the header's .top-notices slot, below any flashes. */
 .admin-preview-banner {
   font-family: var(--font-tui);

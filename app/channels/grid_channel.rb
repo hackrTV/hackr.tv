@@ -7,10 +7,8 @@ class GridChannel < ApplicationCable::Channel
       return
     end
 
-    # Admin preview (controlled rollout): the grid is admin-only for now
-    # — remove this check to reopen the room stream to granted hackrs.
-    unless current_hackr.admin?
-      Rails.logger.warn "=== GridChannel: Rejected non-admin subscribe (admin preview) ==="
+    unless SitePart.open_for?(:grid, current_hackr)
+      Rails.logger.warn "=== GridChannel: Rejected subscribe (the grid is closed) ==="
       reject
       return
     end

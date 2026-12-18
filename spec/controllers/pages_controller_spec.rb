@@ -54,6 +54,7 @@ RSpec.describe PagesController, type: :request do
 
     describe "GET /grid" do
       it "is served by the Hotwire terminal (migrated Phase 6a) — login-gated" do
+        SitePart.set!(:grid, true)
         get "/grid"
         expect(response).to have_http_status(:redirect)
         expect(response.location).to include("/grid/login")

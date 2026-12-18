@@ -17,7 +17,9 @@ curl -s $HOST/api/overlay/now-playing                  # now playing
 curl -s $HOST/api/overlay/alerts/pending               # alert queue
 curl -s $HOST/api/profiles/SOME_ALIAS                  # public profile
 ```
-→ All 200 with sane JSON; unknown alias → 404.
+→ All 200 with sane JSON; unknown alias → 404. `/api/world_events` and
+`/api/profiles/*` answer 403 ("This feature has not opened to the public
+yet.") while the World Feed and the WIRE are closed on `/root/site_parts`.
 
 ## Programmatic grid client (session-based)
 

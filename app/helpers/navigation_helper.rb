@@ -21,10 +21,6 @@ module NavigationHelper
     BAND_NAV_SLUGS.any? { |slug| nav_active?("/#{slug}") }
   end
 
-  def world_feed_visible?
-    WorldEventSetting.visible?
-  end
-
   def prerelease_mode
     APP_SETTINGS[:prerelease_mode]
   end

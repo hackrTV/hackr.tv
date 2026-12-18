@@ -382,6 +382,22 @@ describe('PacketLogController', () => {
       expect(sentinel().dataset.loading).toBeUndefined()
     })
 
+    it('splices nothing and stops paging when the page is not a log page (Uplink closed)', async () => {
+      await start(shellFixture([packet(2, 'h1', T0)]))
+      layout()
+      respond('<nav class="site-nav">nav</nav><div class="grid-coming-soon">Uplink will open soon</div>')
+
+      intersect!()
+      await settle()
+      expect(ids()).toEqual(['chat_message_2'])
+      expect(log().querySelector('.grid-coming-soon')).toBeNull()
+      expect(sentinel().dataset.more).toBe('false')
+
+      intersect!()
+      await settle()
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+
     it('does nothing when the sentinel says there is no history', async () => {
       await start(shellFixture([packet(1, 'h1', T0)], 'false'))
       layout()
@@ -501,6 +517,17 @@ describe('PacketLogController', () => {
       await settle()
       expect(ids()).toEqual(['chat_message_12', 'chat_message_20']) // released once the present is confirmed
       expect(bottom()).toBeNull()
+    })
+
+    it('splices nothing and stops paging forward when the page is not a log page (Uplink closed)', async () => {
+      await start(locatedFixture([packet(12, 'h2', T0 + 2000)]))
+      fetchMock.mockResolvedValue({ ok: true, text: async () => '<div class="grid-coming-soon">Uplink will open soon</div>' })
+
+      intersect!()
+      await settle()
+      expect(ids()).toEqual(['chat_message_12'])
+      expect(log().querySelector('.grid-coming-soon')).toBeNull()
+      expect(bottom()!.dataset.more).toBe('false')
     })
   })
 })

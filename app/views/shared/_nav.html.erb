@@ -19,7 +19,7 @@
         <ul>
           <li><%= nav_link_to "/" do %><span class="purple-168-text">/</span>root<% end %></li>
           <li><%= nav_link_to "/schedule" do %><span class="purple-168-text">/</span>schedule<% end %></li>
-          <% if world_feed_visible? %>
+          <% if site_part_open?(:feed) %>
             <li><%= nav_link_to "/feed" do %><span class="purple-168-text">/</span>feed<% end %></li>
           <% end %>
         </ul>
@@ -150,7 +150,7 @@
         <div class="mobile-menu-section-title">MAIN</div>
         <%= nav_link_to "/", css_class: "mobile-menu-item#{" active" if nav_active?("/")}" do %><span class="purple-168-text">0</span> / hackr.tv<% end %>
         <%= nav_link_to "/schedule", css_class: "mobile-menu-item#{" active" if nav_active?("/schedule")}" do %><span class="purple-168-text">/</span> schedule<% end %>
-        <% if world_feed_visible? %>
+        <% if site_part_open?(:feed) %>
           <%= nav_link_to "/feed", css_class: "mobile-menu-item#{" active" if nav_active?("/feed")}" do %><span class="purple-168-text">/</span> feed<% end %>
         <% end %>
       </div>

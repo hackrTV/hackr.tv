@@ -1,0 +1,60 @@
+<%# /root/site_parts — the public site's switches as a console screen
+    (root_console.css): bar, ON RECORD / CLOSED / A FLIP rows, // PARTS // one row
+    per SitePart::PARTS key ([NN] · title over slug and description ·
+    OPEN / ADMINS ONLY, with VIA GRID where the parent closes a part
+    whose own switch is on · [HISTORY] where the part has a row ·
+    [CLOSE] / [OPEN] flips the part's own switch), destinations, the
+    prompt. Assigns: @own_states, @states (parent rule applied),
+    @recorded (slugs that have a row). %>
+<% content_for :title, "/root/site_parts :: PARTS" %>
+<% parts = SitePart::PARTS.to_a %>
+<div class="console console--root" data-controller="terminal" data-boot="done">
+  <%= render layout: "admin/console/bar", locals: {title: "PARTS", sub: "ROOT · META · /root/site_parts"} do %>
+    <%= link_to "[>] SITE", root_path, class: "console-bar-link" %>
+  <% end %>
+  <%= render "admin/console/flash" %>
+
+  <div class="console-status">
+    <div class="console-status-row">
+      <span class="console-key">ON RECORD</span>
+      <span class="console-val"><%= pluralize(parts.size, "part") %> <span class="console-dim">· <%= @states.count { |_, open| open } %> open · <%= @states.count { |_, open| !open } %> admins only</span></span>
+    </div>
+    <div class="console-status-row">
+      <span class="console-key">CLOSED</span>
+      <span class="console-val console-dim">admins only · coming-soon page, 403 from its JSON, socket rejected</span>
+    </div>
+    <div class="console-status-row">
+      <span class="console-key">A FLIP</span>
+      <span class="console-val console-dim">lands on the next request · open sockets stay until they reconnect</span>
+    </div>
+  </div>
+
+  <section class="console-section rc-ledger rc-ledger--siteparts" aria-label="Site parts">
+    <div class="console-rule"><span>// PARTS //</span></div>
+    <% parts.each_with_index do |(key, part), i| %>
+      <% own = @own_states.fetch(key) %>
+      <% open = @states.fetch(key) %>
+      <div class="rc-row">
+        <span class="console-tag">[<%= root_num(i, total: parts.size) %>]</span>
+        <div class="cc-text">
+          <span class="cc-name"><%= part[:title] %></span>
+          <div class="cc-meta"><%= key %> · <%= part[:desc] %></div>
+        </div>
+        <span class="rc-cell <%= open ? "rc-on" : "rc-bad" %>"><%= open ? "OPEN" : "ADMINS ONLY" %><% if own && !open %> · VIA <%= part[:parent].upcase %><% end %></span>
+        <span class="rc-cell rc-links">
+          <% if @recorded.include?(key.to_s) %>
+            <%= link_to "[HISTORY]", history_admin_site_part_path(key), class: "console-link" %>
+          <% end %>
+          <%= button_to own ? "[CLOSE]" : "[OPEN]", toggle_admin_site_part_path(key), params: {enabled: !own}, class: class_names("rc-btn", "rc-btn--danger": own),
+            form: (own ? {data: {confirm: "Close #{part[:title]} to everyone but admins?"}} : {}),
+            title: own ? "Admins only from the next request" : "Open to everyone from the next request" %>
+        </span>
+      </div>
+    <% end %>
+  </section>
+
+  <%= render "admin/console/destinations", section: :meta, except: "PARTS" %>
+
+  <div class="console-rule"><span>// EVERY PART ON RECORD //</span></div>
+  <%= render "shared/console_prompt", hint: root_prompt_hint(:meta, except: "PARTS") %>
+</div>

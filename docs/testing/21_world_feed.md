@@ -7,9 +7,13 @@ minutes: 5
 
 ## Steps
 
-1. Check the visibility flag first: `/root` → World Feed settings. If
-   the feed is hidden, `/feed` should show its hidden/closed state to
-   the public — verify, then enable it for the rest.
+1. Check the switch first: `/root` → Meta/ → Parts, the `World Feed`
+   row (`/root/world_event_feed` shows a `HIDDEN` badge while it is
+   closed and links there). While it reads ADMINS ONLY, `/feed` in a
+   logged-out browser is the "WORLD FEED will open soon" page (not a
+   redirect home), `GET /api/world_events` answers 403, and as admin
+   `/feed` renders under the ADMIN PREVIEW banner — verify, then
+   `[OPEN]` it for the rest.
 2. Visit `/feed`. → Event stream renders (population simulator output +
    real events), newest first, styled lines.
 3. Leave it open; in the grid terminal (other browser) unlock an
