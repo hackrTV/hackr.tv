@@ -20,8 +20,10 @@ minutes: 15
    key or click skips to the end. No centered logo above, no footer menu
    (dropped 2026-10-28; only the player bar is fixed at the bottom). No
    console errors.
-2. Prompt: type `?` Enter → `COMMANDS: 0 1 2 fm vault grid wire codex logs
-   schedule · clear` echoes under the rules; `xyzzy` Enter → `UNKNOWN
+2. Prompt: type `?` Enter → `COMMANDS: 0 1 2 fm vault codex logs
+   schedule · clear` echoes under the rules (`grid` and `wire` join the
+   list, and the rows, once those parts are open; an admin always has
+   them); `xyzzy` Enter → `UNKNOWN
    COMMAND: xyzzy` in red; `clear` wipes the replies; `fm` Enter → `/fm`
    opens as a Turbo visit (a playing track keeps playing). On a phone the
    screen renders at once (no boot), the banner shrinks to fit, and each
@@ -66,3 +68,23 @@ minutes: 15
     disappears and the player widens into its space (fills the viewport
     in theater). Close the popout window → the inline chat returns within
     a couple of seconds.
+14. **Closed site parts** (admin browser on `/root/site_parts`, article
+    40 step 9; a logged-out browser and the operative's on `/`). In the
+    default state the header menu has no WIRE entry and THE PULSE GRID
+    dropdown holds no grid pages (`/terminal` `/login` `/register` logged
+    out; `/terminal` `/identity` `/playlists` `/code` logged in), and the
+    menu numbers run without a gap (logged out `0`–`8`, the operative
+    `0`–`10`). `[CLOSE]` hackr.fm and reload `/`. → XERAEN.net, hackr.fm
+    and FNet leave the menu, The.CyberPul.se keeps only `/vidz`, the
+    numbers close up, `// FEATURED ARTISTS //` and the `[FM]` `[VAULT]`
+    rows are gone, the prompt hint no longer offers an artist index, and
+    there is no player bar (`#player-bar` is not in the page). `[CLOSE]`
+    VIDZ too. → The.CyberPul.se leaves the menu and LAST TX opens
+    `/schedule` with no `· VOD` mark. `[CLOSE]` The Codex, Hackr Logs and
+    Schedule in turn. → Each row and menu entry goes (the home dropdown
+    loses `/schedule`). `[CLOSE]` Terminal. → `/terminal` leaves the grid
+    dropdown, and Ctrl+` or typing `/terminal` opens nothing. With a
+    stream live, `[CLOSE]` Uplink and reload `/`. → The video with no
+    chat column beside it, and no Uplink entry in the menu. The admin's
+    own `/` shows every entry, row and panel throughout. `[OPEN]`
+    everything again.

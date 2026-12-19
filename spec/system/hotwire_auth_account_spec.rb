@@ -10,7 +10,7 @@ RSpec.describe "Hotwire identity page", type: :system do
     fill_in "hackr_alias", with: hackr.hackr_alias
     fill_in "password", with: "hackthegrid"
     click_button "CONNECT"
-    expect(page).to have_current_path("/grid")
+    expect(page).to have_current_path("/")
   end
 
   it "edits the bio with a live counter and surfaces validation errors" do

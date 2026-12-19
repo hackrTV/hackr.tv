@@ -15,7 +15,8 @@ Use the FRESH account for registration; the operative for 2FA/identity.
 3. Submit valid alias + email. → "Check your email" state; verification
    email arrives with a `/grid/verify/<token>` link.
 4. Open the verify link, set a password, complete registration. →
-   Account created; you land logged in (or at login) per flow.
+   Account created; you land logged in, on `/` while THE PULSE GRID
+   part is closed (the default) and on `/grid` once it is open.
 
 ## Steps — login/logout
 
@@ -28,7 +29,11 @@ Use the FRESH account for registration; the operative for 2FA/identity.
    2FA interstitial, step 10). A stream only STARTING SOON still lands in
    the GRID. The live rule also applies when the login was forced by
    visiting `/grid` logged out: that login lands on `/`, not back on
-   `/grid`.
+   `/grid`. While THE PULSE GRID part is closed (the default;
+   `/root/site_parts`) a non-admin lands on the home page (`/`) instead,
+   never on the grid's "will open soon" page, and so does a logged-in
+   visit to `/grid/login` or `/grid/register`; an admin still lands in
+   the grid.
 7. **Disabled account**: admin disables the fresh account (`/root` →
    Hackrs → disable login), then try to log in. → "Account disabled"
    rejection. Re-enable.

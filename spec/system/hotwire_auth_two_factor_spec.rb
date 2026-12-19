@@ -16,7 +16,7 @@ RSpec.describe "Hotwire two-factor management", type: :system do
     fill_in "hackr_alias", with: hackr.hackr_alias
     fill_in "password", with: "hackthegrid"
     click_button "CONNECT"
-    expect(page).to have_current_path("/grid")
+    expect(page).to have_current_path("/")
 
     visit "/grid/identity"
     expect(page).to have_content("[ INACTIVE ]")

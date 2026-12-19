@@ -1,7 +1,7 @@
 require "rails_helper"
 
 # Phase 2: server-rendered registration end-to-end — email step, mailed
-# token, completion form, auto-login into the SPA-served /grid.
+# token, completion form, auto-login (home while the grid part is closed).
 RSpec.describe "Hotwire registration", type: :system do
   before do
     # provision_economy! needs base component definitions
@@ -40,7 +40,7 @@ RSpec.describe "Hotwire registration", type: :system do
     fill_in "password_confirmation", with: "S3cure-Pass!"
     click_button "JOIN GRID"
 
-    expect(page).to have_current_path("/grid")
+    expect(page).to have_current_path("/")
     expect(GridHackr.find_by(hackr_alias: "FreshOperator")).to be_present
   end
 

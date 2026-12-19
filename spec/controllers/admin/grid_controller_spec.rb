@@ -122,11 +122,11 @@ RSpec.describe Admin::GridController, type: :controller do
       expect(response).to redirect_to(grid_login_path)
     end
 
-    it "redirects regular users to grid" do
+    it "redirects regular users home while the grid is closed" do
       session[:grid_hackr_id] = regular_hackr.id
 
       get :index
-      expect(response).to redirect_to(grid_path)
+      expect(response).to redirect_to(root_path)
     end
 
     it "sets error flash for non-admin users" do
@@ -140,7 +140,7 @@ RSpec.describe Admin::GridController, type: :controller do
       session[:grid_hackr_id] = regular_hackr.id
 
       post :broadcast, params: {message: "Hacked!"}
-      expect(response).to redirect_to(grid_path)
+      expect(response).to redirect_to(root_path)
     end
 
     it "does not create messages when non-admin tries to broadcast" do

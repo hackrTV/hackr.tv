@@ -96,6 +96,23 @@ RSpec.describe "Artist pages", type: :request do
       expect(response.body).not_to include("// VISUAL TRANSMISSION //")
       expect(response.body).to include("// THE BROADCAST //")
     end
+
+    it "embeds the recording only for admins while VIDZ is closed" do
+      create(:hackr_stream, artist: create(:artist, :thecyberpulse), title: "Latest Operation",
+        vod_url: "https://youtu.be/dQw4w9WgXcQ", started_at: 1.day.ago)
+      SitePart.set!(:vidz, false)
+
+      get "/thecyberpulse/bio"
+
+      expect(response.body).to include("// THE BROADCAST //")
+      expect(response.body).not_to include("// VISUAL TRANSMISSION //", "embed/dQw4w9WgXcQ", "Latest Operation")
+
+      admin = create(:grid_hackr, :admin, password: "hackthegrid")
+      post "/grid/login", params: {hackr_alias: admin.hackr_alias, password: "hackthegrid"}
+      get "/thecyberpulse/bio"
+
+      expect(response.body).to include("// VISUAL TRANSMISSION //", "embed/dQw4w9WgXcQ")
+    end
   end
 
   describe "GET /xeraen" do

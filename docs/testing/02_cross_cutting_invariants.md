@@ -12,10 +12,12 @@ then keep watching for them during every later article.
 
 1. Log in as the operative, open `/vault`, click a track. → Player bar
    at the bottom starts playing.
-2. Navigate via the top nav through at least: home (`/`), `/wire`,
-   `/feed`, `/uplink`, an artist page, `/fm`, `/schedule`, `/codex`,
-   `/grid`. → Audio NEVER stops or stutters; the player bar stays put;
-   pages swap without a full reload (no favicon flash / spinner).
+2. Navigate via the top nav through at least: home (`/`), `/uplink`,
+   an artist page, `/fm`, `/schedule`, `/codex`, and `/wire`, `/feed`,
+   `/grid` where those parts are open (`/root/site_parts`; a closed part
+   has no nav entry). → Audio NEVER stops or stutters; the player bar
+   stays put; pages swap without a full reload (no favicon flash /
+   spinner).
 3. Open `/grid/1337`, then navigate back out to `/vault`. → Still
    playing.
 4. Full-reload exception: log out and back in. → A session change IS a

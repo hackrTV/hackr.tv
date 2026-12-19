@@ -7,7 +7,8 @@
     no tab row, [^] pops the full window out; it is sized to the
     embed's height (hotwire.css / uplink.css dock rules). While that
     popout window is alive (uplink-dock controller, localStorage
-    heartbeat) the dock is hidden and the video takes its room. %>
+    heartbeat) the dock is hidden and the video takes its room. With
+    Uplink closed to the viewer there is no side panel at all. %>
 <div class="live-embed" data-controller="theater stream-watch uplink-dock">
   <div class="live-now-bar">
     <span class="live-now-label">● LIVE NOW</span>
@@ -28,7 +29,7 @@
         <%= render "uplink/panel", channel: uplink_channel, channels: [],
           packets: uplink_packets, viewer: current_hackr, popout_button: true %>
       </div>
-    <% else %>
+    <% elsif site_part_open?(:uplink) %>
       <div class="live-side-panel">
         <div class="live-side-panel-title">UPLINK</div>
         <p class="live-side-panel-note">No livestream channel is configured.</p>

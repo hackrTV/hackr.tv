@@ -1,8 +1,7 @@
 require "rails_helper"
 
 # Phase 2: server-rendered login incl. the 2FA interstitial. Success lands
-# on the SPA-served /grid (cross-stack full-load proof in the Hotwire→SPA
-# direction).
+# an operative on home while the grid part is closed (the default).
 RSpec.describe "Hotwire login", type: :system do
   let!(:hackr) { create(:grid_hackr, password: "hackthegrid") }
 
@@ -21,7 +20,7 @@ RSpec.describe "Hotwire login", type: :system do
     fill_in "password", with: "hackthegrid"
     click_button "CONNECT"
 
-    expect(page).to have_current_path("/grid")
+    expect(page).to have_current_path("/")
   end
 
   it "blocks disabled accounts" do
@@ -55,7 +54,7 @@ RSpec.describe "Hotwire login", type: :system do
       fill_in "totp_code", with: ROTP::TOTP.new(secret).now
       click_button "VERIFY"
 
-      expect(page).to have_current_path("/grid")
+      expect(page).to have_current_path("/")
     end
 
     it "bounces the verify page without a pending session" do

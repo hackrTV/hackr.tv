@@ -59,14 +59,17 @@
     <div id="toast-region" aria-live="polite"></div>
 
     <%# Persistent audio player (Phase 4) — survives Turbo visits. %>
+    <% if site_part_open?(:music) %>
     <div id="player-bar" data-turbo-permanent data-controller="player">
       <%= render "shared/player_bar" %>
     </div>
+    <% end %>
 
     <%# Terminal easter egg (Phase 6e): Konami / Ctrl+` / typed
         "/terminal" / window.hackr.terminal() / [data-terminal-open]
         buttons. Iframe onto the Hotwire /terminal page — exactly what
         the SPA's TerminalModal wrapped. %>
+    <% if site_part_open?(:terminal) %>
     <div data-controller="terminal-egg">
       <div class="terminal-egg-backdrop" hidden data-terminal-egg-target="backdrop" data-action="click->terminal-egg#close"></div>
       <div class="terminal-egg" hidden data-terminal-egg-target="panel">
@@ -79,5 +82,6 @@
         <div class="terminal-egg-handle" data-action="click->terminal-egg#close"></div>
       </div>
     </div>
+    <% end %>
   </body>
 </html>

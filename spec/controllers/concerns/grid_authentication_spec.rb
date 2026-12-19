@@ -276,7 +276,14 @@ RSpec.describe GridAuthentication, type: :controller do
     context "when operative is logged in" do
       before { session[:grid_hackr_id] = operative.id }
 
-      it "redirects to grid path" do
+      it "redirects home while the grid is closed" do
+        get :admin_only
+        expect(response).to redirect_to(root_path)
+      end
+
+      it "redirects to the grid once it is open" do
+        SitePart.set!(:grid, true)
+
         get :admin_only
         expect(response).to redirect_to(grid_path)
       end
@@ -299,7 +306,21 @@ RSpec.describe GridAuthentication, type: :controller do
     context "when hackr is logged in" do
       before { session[:grid_hackr_id] = operative.id }
 
-      it "redirects to grid path" do
+      it "redirects home while the grid is closed" do
+        get :logout_required
+        expect(response).to redirect_to(root_path)
+      end
+
+      it "redirects to the grid once it is open" do
+        SitePart.set!(:grid, true)
+
+        get :logout_required
+        expect(response).to redirect_to(grid_path)
+      end
+
+      it "redirects an admin to the grid while it is closed" do
+        session[:grid_hackr_id] = admin.id
+
         get :logout_required
         expect(response).to redirect_to(grid_path)
       end

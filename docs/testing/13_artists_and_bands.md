@@ -20,7 +20,8 @@ minutes: 20
    `[<] TCP` / `[>] RELEASES` bar links, `// SIGNAL INCOMING //` through
    `// LAST WORDS //` rules instead of the stacked fieldsets, the newest
    VOD embedded under `// VISUAL TRANSMISSION //` (omitted when there is
-   none), THE PULSE GRID readouts as key/value rows, destinations and the
+   none, and for everyone but admins while the VIDZ part is closed on
+   `/root/site_parts`), THE PULSE GRID readouts as key/value rows, destinations and the
    prompt (which must NOT grab focus on load). While logged in, this
    registers a bio view (feeds the `artist_bios_viewed_all`
    achievement) — no visible change required, just no errors.

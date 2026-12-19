@@ -58,3 +58,14 @@ minutes: 15
     `/thecyberpulse/vidz…`; an XERAEN recording's page loads there.
 11. From `/schedule`, click a past stream's `[VOD]` link. → Lands on the
     vidz page via Turbo (player survives).
+12. **VIDZ and music are separate site parts** (admin on
+    `/root/site_parts`, a logged-out browser beside it). `[CLOSE]`
+    hackr.fm, leave VIDZ open. → Logged out, the header menu's
+    The.CyberPul.se dropdown holds only `/vidz`; `/thecyberpulse/vidz`
+    and a recording page load and play (no player bar on them),
+    `/xeraen/vidz` still redirects there, and the page's own `[<] TCP`
+    and destination rows lead to "HACKR.FM will open soon". `[OPEN]`
+    hackr.fm and `[CLOSE]` VIDZ. → The dropdown keeps `/root` `/bio`
+    `/releases` and loses `/vidz`; `/thecyberpulse/vidz` is "VIDZ will
+    open soon"; the VIDZ rows on `/thecyberpulse` and the `[VOD]` links
+    on `/schedule` stay and lead to that page. `[OPEN]` VIDZ again.

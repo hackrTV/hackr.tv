@@ -133,6 +133,8 @@ export default class extends Controller {
     document.addEventListener('player:toggle', this.onToggleEvent)
     document.removeEventListener('turbo:load', this.onTurboLoad)
     document.addEventListener('turbo:load', this.onTurboLoad)
+    document.removeEventListener('turbo:render', this.onTurboRender)
+    document.addEventListener('turbo:render', this.onTurboRender)
   }
 
   // Publishes the fixed player bar's rendered height as --player-bar-h on
@@ -180,8 +182,30 @@ export default class extends Controller {
     // point, reassert the playing title, and let freshly-rendered track
     // lists repaint their highlights.
     this.pageTitle = null
+    if (this.letGoIfDropped()) return
     this.updateDocumentTitle()
     this.dispatchState()
+  }
+
+  // A failed form submission renders a page without a turbo:load.
+  private readonly onTurboRender = (): void => {
+    if (!document.documentElement.hasAttribute('data-turbo-preview')) this.letGoIfDropped()
+  }
+
+  // A page without the bar (music closed to this viewer) drops the
+  // permanent element for good: stop the detached audio and let go.
+  private letGoIfDropped (): boolean {
+    if (this.element.isConnected) return false
+    if (this.currentTrack) this.close()
+    document.documentElement.style.setProperty('--player-bar-h', '0px')
+    this.barObserver?.disconnect()
+    document.removeEventListener('keydown', this.onKeyDown)
+    document.removeEventListener('mousedown', this.onDocumentMouseDown)
+    document.removeEventListener('player:load-track', this.onLoadTrackEvent as EventListener)
+    document.removeEventListener('player:toggle', this.onToggleEvent)
+    document.removeEventListener('turbo:load', this.onTurboLoad)
+    document.removeEventListener('turbo:render', this.onTurboRender)
+    return true
   }
 
   // --- core playback -------------------------------------------------
@@ -274,6 +298,8 @@ export default class extends Controller {
   }
 
   close (): void {
+    if (this.pendingCanPlay) this.audioTarget.removeEventListener('canplay', this.pendingCanPlay)
+    this.pendingCanPlay = null
     this.audioTarget.pause()
     this.stopWatchdog()
     this.barTarget.hidden = true

@@ -89,7 +89,20 @@ RSpec.describe "Grid registration pages", type: :request do
       end
     end
 
+    it "lands the new hackr on home while the grid is closed" do
+      post "/grid/verify/#{token.token}", params: {
+        hackr_alias: "FreshOperator",
+        password: "S3cure-Pass!",
+        password_confirmation: "S3cure-Pass!"
+      }
+
+      expect(response).to redirect_to("/")
+      expect(session[:grid_hackr_id]).to eq(GridHackr.find_by(hackr_alias: "FreshOperator").id)
+    end
+
     it "creates the hackr, logs in, and redirects to the grid" do
+      SitePart.set!(:grid, true)
+
       expect {
         post "/grid/verify/#{token.token}", params: {
           hackr_alias: "FreshOperator",
