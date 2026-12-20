@@ -21,6 +21,24 @@ module NavigationHelper
     BAND_NAV_SLUGS.any? { |slug| nav_active?("/#{slug}") }
   end
 
+  NAV_ORDER = %i[home cyberpulse xeraen fm fnet wire uplink timeline codex handbook logs grid root].freeze
+
+  # The number of a top-level nav entry, nil when this viewer does not get
+  # the entry: closed parts leave the nav and the numbers close up.
+  def nav_number(item)
+    @nav_items ||= NAV_ORDER.select do |entry|
+      case entry
+      when :home, :grid then true
+      when :cyberpulse then site_part_open?(:music) || site_part_open?(:vidz)
+      when :xeraen, :fm, :fnet then site_part_open?(:music)
+      when :uplink, :handbook then logged_in? && site_part_open?(entry)
+      when :root then admin_hackr?
+      else site_part_open?(entry)
+      end
+    end
+    @nav_items.index(item)
+  end
+
   def prerelease_mode
     APP_SETTINGS[:prerelease_mode]
   end

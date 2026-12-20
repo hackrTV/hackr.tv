@@ -23,7 +23,7 @@ RSpec.describe "Hotwire home page", type: :system do
     expect(page).to have_content("UNKNOWN COMMAND: xyzzy")
 
     find(".console-input", visible: :all).send_keys("?", :enter)
-    expect(page).to have_content("COMMANDS: 0 1 2 fm vault grid wire codex logs schedule · clear")
+    expect(page).to have_content("COMMANDS: 0 1 2 fm vault codex logs schedule · clear")
 
     find(".console-input", visible: :all).send_keys("fm", :enter)
     expect(page).to have_current_path("/fm", wait: 10)
@@ -34,7 +34,7 @@ RSpec.describe "Hotwire home page", type: :system do
     fill_in "hackr_alias", with: hackr.hackr_alias
     fill_in "password", with: "hackthegrid"
     click_button "CONNECT"
-    expect(page).to have_current_path("/grid")
+    expect(page).to have_current_path("/")
 
     visit "/"
     expect(page).to have_css(".console[data-boot='done']", wait: 10)

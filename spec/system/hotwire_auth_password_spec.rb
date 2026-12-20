@@ -34,7 +34,7 @@ RSpec.describe "Hotwire password reset", type: :system do
     fill_in "hackr_alias", with: hackr.hackr_alias
     fill_in "password", with: "new-passphrase-9"
     click_button "CONNECT"
-    expect(page).to have_current_path("/grid")
+    expect(page).to have_current_path("/")
   end
 
   it "shows the failure panel for an expired token" do

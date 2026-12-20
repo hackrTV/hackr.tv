@@ -40,6 +40,55 @@ RSpec.describe NavigationHelper, type: :helper do
     end
   end
 
+  describe "#nav_number" do
+    let(:numbers) { NavigationHelper::NAV_ORDER.index_with { |item| helper.nav_number(item) }.compact }
+
+    # The helper reads three controller helper methods a helper spec's view lacks.
+    def view_as(logged_in: false, admin: false)
+      helper.define_singleton_method(:logged_in?) { logged_in }
+      helper.define_singleton_method(:admin_hackr?) { admin }
+      helper.define_singleton_method(:site_part_open?) { |key| admin || SitePart.enabled?(key) }
+    end
+
+    context "with every part open" do
+      before { SitePart::PARTS.each_key { |key| SitePart.set!(key, true) } }
+
+      it "numbers a logged-out visitor's nav as the literals did" do
+        view_as
+
+        expect(numbers).to eq(home: 0, cyberpulse: 1, xeraen: 2, fm: 3, fnet: 4, wire: 5, timeline: 6, codex: 7, logs: 8, grid: 9)
+      end
+
+      it "numbers a logged-in operative's nav as the literals did" do
+        view_as(logged_in: true)
+
+        expect(numbers).to eq(home: 0, cyberpulse: 1, xeraen: 2, fm: 3, fnet: 4, wire: 5, uplink: 6, timeline: 7, codex: 8, handbook: 9, logs: 10, grid: 11)
+      end
+    end
+
+    it "numbers /root last for an admin, whatever is closed" do
+      view_as(logged_in: true, admin: true)
+
+      expect(numbers).to include(wire: 5, grid: 11, root: 12)
+    end
+
+    it "closes the gaps a closed part leaves" do
+      SitePart.set!(:music, false)
+      SitePart.set!(:codex, false)
+      view_as
+
+      expect(numbers).to eq(home: 0, cyberpulse: 1, timeline: 2, logs: 3, grid: 4)
+    end
+
+    it "drops The.CyberPul.se only when music and VIDZ are both closed" do
+      SitePart.set!(:music, false)
+      SitePart.set!(:vidz, false)
+      view_as
+
+      expect(helper.nav_number(:cyberpulse)).to be_nil
+    end
+  end
+
   describe "#nav_active?" do
     it "matches root exactly and other paths by prefix" do
       allow(helper.request).to receive(:path).and_return("/")

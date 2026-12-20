@@ -88,7 +88,7 @@ class Grid::RegistrationsController < ApplicationController
         hackr_alias: @hackr.hackr_alias,
         data: {}
       )
-      redirect_to grid_path
+      redirect_to grid_landing_path
     else
       @error = "Registration failed: #{@hackr.errors.full_messages.join(", ")}"
       render :verify, status: :unprocessable_entity

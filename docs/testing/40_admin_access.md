@@ -9,7 +9,9 @@ minutes: 12
 
 1. Logged out: visit `/root`. → Denied (login redirect / 404), never
    admin content.
-2. As the OPERATIVE (non-admin): `/root`. → Denied.
+2. As the OPERATIVE (non-admin): `/root`. → Denied: back on the home
+   page with "Admin privileges required" (on `/grid` instead once THE
+   PULSE GRID part is open).
 3. As admin: `/root`. → The dashboard is a console screen (the music
    screens' idiom): a `ROOT · ADMIN · /root · @alias` bar with
    `[>] SITE`, `// SYSTEM //` stat tiles (ONLINE lit green when anyone
@@ -90,9 +92,12 @@ minutes: 12
    logged-out `/codex`. → "THE CODEX will open soon" inside the normal
    site chrome; as the OPERATIVE the same; as admin the codex renders
    under the amber ADMIN PREVIEW banner. `[OPEN]` it again. → The
-   logged-out reload is the codex, and the admin's banner is gone. (Until
-   the nav follows the switches, a closed part's menu entries stay and
-   lead to the coming-soon page.) `[HISTORY]` on the row. → The two
+   logged-out reload is the codex, and the admin's banner is gone. While
+   it is closed the logged-out header menu has no Codex entry and its
+   numbers close up (Logs takes Codex's number); the admin's menu keeps
+   every entry. The per-part hidden states are in the area guides (10
+   step 14 for home and the menu, 14 step 12 for VIDZ against music, 15
+   step 13 for the player bar). `[HISTORY]` on the row. → The two
    flips as UPDATE rows, `enabled: true > false` then `false > true`,
    naming you under BY; no `[EDIT]` on this history, `back` returns to
    the ledger. TACTICAL GRID while THE PULSE GRID is closed: `[OPEN]`

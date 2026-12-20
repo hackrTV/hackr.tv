@@ -8,6 +8,28 @@ RSpec.describe "Grid login pages", type: :request do
 
   let!(:hackr) { create(:grid_hackr, password: "hackthegrid") }
 
+  before { SitePart.set!(:grid, true) }
+
+  context "while the grid is closed" do
+    before { SitePart.set!(:grid, false) }
+
+    it "lands an operative on home, never on the grid's coming-soon page" do
+      post "/grid/login", params: {hackr_alias: hackr.hackr_alias, password: "hackthegrid"}
+      expect(response).to redirect_to("/")
+
+      get "/grid/login"
+      expect(response).to redirect_to("/")
+    end
+
+    it "lands an admin on the grid" do
+      admin = create(:grid_hackr, :admin, password: "hackthegrid")
+
+      post "/grid/login", params: {hackr_alias: admin.hackr_alias, password: "hackthegrid"}
+
+      expect(response).to redirect_to("/grid")
+    end
+  end
+
   describe "GET /grid/login" do
     it "renders the login form" do
       get "/grid/login"

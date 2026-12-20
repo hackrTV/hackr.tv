@@ -35,3 +35,12 @@ the survival invariant (article 02), verify its controls end-to-end.
 12. Kill the network briefly (devtools offline) mid-track, restore. →
     Player either continues from buffer or recovers on the next action;
     no wedged UI.
+13. **Music closed** (admin on `/root/site_parts`; the operative's
+    browser playing a vault track). `[CLOSE]` hackr.fm. → The operative's
+    track keeps playing until they navigate; on their next menu click
+    (say Codex) the bar is gone, the audio stops, the tab title is the
+    page's own, Space starts nothing, and
+    `GET /api/overlay/now-playing` no longer names the track. Their
+    later pages have no bar and no console errors. The admin's bar stays
+    and plays throughout. `[OPEN]` hackr.fm. → The operative's next page
+    has the bar again (hidden until a track is started).

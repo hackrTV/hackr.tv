@@ -164,13 +164,17 @@ module GridAuthentication
     return if admin_hackr?
 
     flash[:error] = "Access denied. Admin privileges required."
-    redirect_to logged_in? ? grid_path(no_layout: params[:no_layout]) : grid_login_path(no_layout: params[:no_layout])
+    redirect_to logged_in? ? grid_landing_path(no_layout: params[:no_layout]) : grid_login_path(no_layout: params[:no_layout])
   end
 
   def require_logout
     return unless logged_in?
 
     flash[:notice] = "You are already logged into THE PULSE GRID."
-    redirect_to grid_path(no_layout: params[:no_layout])
+    redirect_to grid_landing_path(no_layout: params[:no_layout])
+  end
+
+  def grid_landing_path(**options)
+    site_part_open?(:grid) ? grid_path(**options) : root_path
   end
 end

@@ -31,7 +31,7 @@
       <p class="xt-brand">Welcome to hackr.tv. The signal is live. The Pulse is strong.</p>
     </div>
 
-    <% if @latest_vod && @vod_video_id %>
+    <% if @latest_vod && @vod_video_id && site_part_open?(:vidz) %>
       <div class="console-rule"><span>// VISUAL TRANSMISSION //</span></div>
       <div class="tcp-embed">
         <iframe src="https://www.youtube-nocookie.com/embed/<%= @vod_video_id %>"

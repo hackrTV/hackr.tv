@@ -82,6 +82,6 @@ class Grid::SessionsController < ApplicationController
   private
 
   def post_login_path
-    HackrStream.current_live ? root_path : grid_path
+    HackrStream.current_live ? root_path : grid_landing_path
   end
 end

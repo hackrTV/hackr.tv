@@ -10,20 +10,20 @@
     typed is served; without scripting the screen is simply visible.
     Assigns: @next_scheduled, @last_broadcast (HomeController). %>
 <% year = Time.current.year %>
-<% artists = [
+<% artists = site_part_open?(:music) ? [
   ["0", "/thecyberpulse", "The.CyberPul.se", "Flagship Standard Bearers of the Hackrs of CyberSpace"],
   ["1", "/wavelength-zero", "Wavelength Zero", "Emotive Signal refraction"],
   ["2", "/voiceprint", "Voiceprint", "Archived human expression"]
-] %>
+] : [] %>
 <% services = [
-  ["FM", "/fm", "hackr.fm", "Radio & music streaming"],
-  ["VAULT", "/vault", "Pulse Vault", "The hackr.fm track archive"],
-  ["GRID", "/grid", "THE PULSE GRID", "Text-based interface for CyberSpace hacking endeavors in #{year + 100}"],
-  ["WIRE", "/wire", "The WIRE", "Wideband Information Relay Emitter"],
-  (["UPLINK", "/uplink", "Uplink", "Operative comms"] if logged_in?),
-  ["CODEX", "/codex", "The Codex", "Context archive & wiki"],
-  ["LOGS", "/logs", "Hackr Logs", "Updates from the Fracture Network"],
-  ["SCHEDULE", "/schedule", "Schedule", "Upcoming & past broadcasts"]
+  (["FM", "/fm", "hackr.fm", "Radio & music streaming"] if site_part_open?(:music)),
+  (["VAULT", "/vault", "Pulse Vault", "The hackr.fm track archive"] if site_part_open?(:music)),
+  (["GRID", "/grid", "THE PULSE GRID", "Text-based interface for CyberSpace hacking endeavors in #{year + 100}"] if site_part_open?(:grid)),
+  (["WIRE", "/wire", "The WIRE", "Wideband Information Relay Emitter"] if site_part_open?(:wire)),
+  (["UPLINK", "/uplink", "Uplink", "Operative comms"] if logged_in? && site_part_open?(:uplink)),
+  (["CODEX", "/codex", "The Codex", "Context archive & wiki"] if site_part_open?(:codex)),
+  (["LOGS", "/logs", "Hackr Logs", "Updates from the Fracture Network"] if site_part_open?(:logs)),
+  (["SCHEDULE", "/schedule", "Schedule", "Upcoming & past broadcasts"] if site_part_open?(:schedule))
 ].compact %>
 <div class="console" data-controller="terminal" data-boot="pending"
   data-action="keydown@document->terminal#skip click->terminal#skip">
@@ -78,7 +78,7 @@
         <span class="console-val">
           <% if @last_broadcast %>
             <%# The title opens the recording when one is attached (the VIDZ archive), else the schedule. %>
-            <% vod_path = vod_page_path(@last_broadcast) %>
+            <% vod_path = vod_page_path(@last_broadcast) if site_part_open?(:vidz) %>
             <%= future_stamp(@last_broadcast.started_at) %> <span class="console-dim">·</span> <%= link_to @last_broadcast.title, vod_path || "/schedule", class: "console-link" %><% if @last_broadcast.artist %> <span class="console-dim">· <%= @last_broadcast.artist.name %></span><% end %><% if vod_path %> <span class="console-dim">· VOD</span><% end %>
           <% else %>
             <span class="console-dim">NO RECORD</span>
@@ -90,6 +90,7 @@
 
   <p class="console-welcome console-line" data-terminal-target="line">Welcome to hackr.tv — the multimedia <%= link_to "Fracture Network", "/codex/the-fracture-network", class: "console-link" %> platform broadcasting urgent transmissions <%= link_to "across time", "/timeline", class: "console-link" %> and space from <%= year + 100 %>.</p>
 
+  <% if artists.any? %>
   <section class="console-section console-section--artists" aria-label="Featured artists">
     <div class="console-rule console-line" data-terminal-target="line"><span>// FEATURED ARTISTS //</span></div>
     <% artists.each do |tag, href, name, desc| %>
@@ -100,7 +101,9 @@
       </div>
     <% end %>
   </section>
+  <% end %>
 
+  <% if services.any? %>
   <section class="console-section console-section--services" aria-label="Platform services">
     <div class="console-rule console-line" data-terminal-target="line"><span>// PLATFORM SERVICES //</span></div>
     <% services.each do |tag, href, name, desc| %>
@@ -111,8 +114,15 @@
       </div>
     <% end %>
   </section>
+  <% end %>
 
+  <% if artists.any? || services.any? %>
   <div class="console-rule console-line" data-terminal-target="line"><span>// TRANSMISSION READY. SELECT YOUR DESTINATION. //</span></div>
+  <% end %>
 
-  <%= render "shared/console_prompt", hint: safe_join(["type a tag ", tag.span("(#{services.map { |tag, *| tag.downcase }.join(" ")})", class: "console-dim"), " or an artist index ", tag.span("(#{artists.map(&:first).join(" ")})", class: "console-dim"), " · enter · ? help"]) %>
+  <% hints = [
+    (safe_join(["a tag ", tag.span("(#{services.map { |tag, *| tag.downcase }.join(" ")})", class: "console-dim")]) if services.any?),
+    (safe_join(["an artist index ", tag.span("(#{artists.map(&:first).join(" ")})", class: "console-dim")]) if artists.any?)
+  ].compact %>
+  <%= render "shared/console_prompt", hint: safe_join([("type " if hints.any?), safe_join(hints, " or "), (" · enter · " if hints.any?), "? help"]) %>
 </div>

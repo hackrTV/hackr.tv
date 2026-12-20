@@ -115,12 +115,12 @@ RSpec.describe Admin::OverlaysController, type: :controller do
       expect(response).to redirect_to(grid_login_path)
     end
 
-    it "redirects regular users to grid" do
+    it "redirects regular users home while the grid is closed" do
       regular_user = create(:grid_hackr, role: "operative")
       session[:grid_hackr_id] = regular_user.id
 
       get :index
-      expect(response).to redirect_to(grid_path)
+      expect(response).to redirect_to(root_path)
     end
   end
 end

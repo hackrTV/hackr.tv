@@ -154,9 +154,10 @@ describe('player controller', () => {
 
   afterEach(() => {
     application?.stop()
+    document.body.innerHTML = ''
+    document.dispatchEvent(new Event('turbo:load'))
     vi.unstubAllGlobals()
     vi.useRealTimers()
-    document.body.innerHTML = ''
   })
 
   it('renders the audio element and hides the bar initially', async () => {
@@ -266,6 +267,70 @@ describe('player controller', () => {
     expect(fetch).toHaveBeenCalledWith('/api/overlay/now-playing', expect.objectContaining({
       body: JSON.stringify({ clear: true })
     }))
+  })
+
+  it('stops and lets go when Turbo renders a page without the bar', async () => {
+    await mountPlayer()
+    loadTrackEvent('track-1')
+    await flushCanPlay()
+    const detached = audio()
+    const pause = vi.spyOn(detached, 'pause')
+    document.documentElement.style.setProperty('--player-bar-h', '42px')
+
+    document.getElementById('player-bar')?.remove()
+    await Promise.resolve()
+    document.dispatchEvent(new Event('turbo:load'))
+
+    expect(pause).toHaveBeenCalled()
+    expect(fetch).toHaveBeenCalledWith('/api/overlay/now-playing', expect.objectContaining({
+      body: JSON.stringify({ clear: true })
+    }))
+    expect(document.documentElement.style.getPropertyValue('--player-bar-h')).toBe('0px')
+
+    loadTrackEvent('track-2')
+    await flushCanPlay()
+    expect(detached.src).toBe('https://example.com/track-1.mp3')
+  })
+
+  it('lets go on a turbo:render without the bar, but not on a preview', async () => {
+    await mountPlayer()
+    loadTrackEvent('track-1')
+    await flushCanPlay()
+    const pause = vi.spyOn(audio(), 'pause')
+    document.getElementById('player-bar')?.remove()
+    await Promise.resolve()
+
+    document.documentElement.setAttribute('data-turbo-preview', '')
+    document.dispatchEvent(new Event('turbo:render'))
+    expect(pause).not.toHaveBeenCalled()
+
+    document.documentElement.removeAttribute('data-turbo-preview')
+    document.dispatchEvent(new Event('turbo:render'))
+    expect(pause).toHaveBeenCalled()
+  })
+
+  it('zeroes the bar height when a bar with no track is dropped', async () => {
+    await mountPlayer()
+    document.documentElement.style.setProperty('--player-bar-h', '42px')
+
+    document.getElementById('player-bar')?.remove()
+    await Promise.resolve()
+    document.dispatchEvent(new Event('turbo:load'))
+
+    expect(document.documentElement.style.getPropertyValue('--player-bar-h')).toBe('0px')
+  })
+
+  it('does not start a track that was still loading when the bar was dropped', async () => {
+    await mountPlayer()
+    const play = vi.spyOn(audio(), 'play')
+    loadTrackEvent('track-1')
+
+    document.getElementById('player-bar')?.remove()
+    await Promise.resolve()
+    document.dispatchEvent(new Event('turbo:load'))
+    await flushCanPlay()
+
+    expect(play).not.toHaveBeenCalled()
   })
 
   it('repaints track-list highlights from player:state', async () => {
