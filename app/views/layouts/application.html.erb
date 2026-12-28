@@ -19,6 +19,9 @@
           reactions controller marks the viewer's own chips — on every
           surface the packets render (shell, dock, popout). %>
       <meta name="uplink-callsign" content="<%= Uplink::Callsign.token(current_hackr.id) %>">
+      <% if site_part_open?(:music) %>
+      <meta name="playlists-open" content="1">
+      <% end %>
     <% end %>
 
     <%= yield :head %>
@@ -59,7 +62,7 @@
     <div id="toast-region" aria-live="polite"></div>
 
     <%# Persistent audio player (Phase 4) — survives Turbo visits. %>
-    <% if site_part_open?(:music) %>
+    <% if [:music, *SitePart::ARTIST_KEYS].any? { |key| site_part_open?(key) } %>
     <div id="player-bar" data-turbo-permanent data-controller="player">
       <%= render "shared/player_bar" %>
     </div>

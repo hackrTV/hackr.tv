@@ -50,7 +50,7 @@
         <span class="console-bar-right">
           <% if coming_soon %><span class="console-bar-badge">◌ SIGNAL INCOMING</span><% end %>
           <%= link_to "[<] RELEASES", "/#{slug}/releases", class: "console-bar-link" %>
-          <% unless coming_soon %><%= link_to "[>] VAULT", vault_path(filter: @release.name), class: "console-bar-link" %><% end %>
+          <% if !coming_soon && site_part_open?(:music) %><%= link_to "[>] VAULT", vault_path(filter: @release.name), class: "console-bar-link" %><% end %>
         </span>
       </div>
 
@@ -145,7 +145,7 @@
               <span class="console-tag"><%= num %></span>
               <%= link_to track.title, "/#{slug}/trackz/#{track.slug}", class: "console-link cc-track-title",
                 data: {command: num, action: "click->track-list#rowClicked:stop"} %>
-              <span class="cc-track-extra"><% if (vod = track.hackr_streams.find { |stream| vod_page_path(stream) }) %><%= link_to "[▶ VIDEO]", vod_page_path(vod), class: "console-link", title: vod.title, data: {action: "click->track-list#rowClicked:stop"} %><% end %></span>
+              <span class="cc-track-extra"><% if site_part_open?(:vidz) && (vod = track.hackr_streams.find { |stream| vod_page_path(stream) }) %><%= link_to "[▶ VIDEO]", vod_page_path(vod), class: "console-link", title: vod.title, data: {action: "click->track-list#rowClicked:stop"} %><% end %></span>
               <span class="cc-track-time console-dim"><%= track.duration || "—" %></span>
               <span class="cc-track-play"><% if playable %><button class="play-track-btn cc-play">► PLAY</button><% else %><span class="console-dim">NO AUDIO</span><% end %></span>
             </div>
@@ -158,16 +158,19 @@
         <div class="xt-prose"><p class="console-line" data-terminal-target="line"><%= @release.notes %></p></div>
       <% end %>
 
+      <% if coming_soon || site_part_open?(:music) || sorted_links.any? %>
       <div class="console-rule console-line" data-terminal-target="line"><span>// FREQUENCIES //</span></div>
       <% if coming_soon %>
         <p class="cc-note console-line" data-terminal-target="line"><span class="console-dim">NOT YET ALLOCATED · transmission begins when broadcast lock is acquired</span></p>
       <% else %>
         <section class="console-section" aria-label="Streaming frequencies">
+          <% if site_part_open?(:music) %>
           <div class="console-row console-line" data-terminal-target="line">
             <span class="console-tag">[LISTEN]</span>
             <%= link_to "Pulse Vault", vault_path(filter: @release.name), class: "console-link", data: {command: "listen"} %>
             <span class="console-desc">This release in the vault — every track, in order</span>
           </div>
+          <% end %>
           <% sorted_links.each do |platform, url| %>
             <div class="console-row console-line" data-terminal-target="line">
               <span class="console-tag">[<%= streaming_tag(platform) %>]</span>
@@ -176,6 +179,7 @@
             </div>
           <% end %>
         </section>
+      <% end %>
       <% end %>
 
       <%= render "artist_pages/console_destinations", artist: slug %>

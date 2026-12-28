@@ -106,6 +106,7 @@ module Api
 
       track = Track.find_by(slug: params[:id]) || Track.find_by(id: params[:id])
       return head :not_found unless track
+      return head :forbidden unless artist_part_open?(track.artist)
       return head :unprocessable_entity if track.release&.coming_soon
       return head :unprocessable_entity unless track.show_in_pulse_vault
 

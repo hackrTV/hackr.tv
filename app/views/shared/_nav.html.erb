@@ -27,7 +27,7 @@
       <span class="purple-168-text"><%= n %></span>&nbsp;The.CyberPul.se&nbsp;
       <div class="header-dropdown-content" data-nav-dropdown-target="panel">
         <ul>
-          <% if site_part_open?(:music) %>
+          <% if site_part_open?(:thecyberpulse) %>
           <li><%= nav_link_to "/thecyberpulse" do %><span class="purple-168-text">/</span>root<% end %></li>
           <li><%= nav_link_to "/thecyberpulse/bio" do %><span class="purple-168-text">/</span>bio<% end %></li>
           <li><%= nav_link_to "/thecyberpulse/releases" do %><span class="purple-168-text">/</span>releases<% end %></li>
@@ -186,7 +186,7 @@
       <% if (n = nav_number(:cyberpulse)) %>
       <div class="mobile-menu-section">
         <div class="mobile-menu-section-title"><%= n %>. THE.CYBERPUL.SE</div>
-        <% if site_part_open?(:music) %>
+        <% if site_part_open?(:thecyberpulse) %>
         <%= nav_link_to "/thecyberpulse", css_class: "mobile-menu-item#{" active" if nav_active?("/thecyberpulse")}" do %><span class="purple-168-text">/</span>root<% end %>
         <%= nav_link_to "/thecyberpulse/bio", css_class: "mobile-menu-item#{" active" if nav_active?("/thecyberpulse/bio")}" do %><span class="purple-168-text">/</span>bio<% end %>
         <%= nav_link_to "/thecyberpulse/releases", css_class: "mobile-menu-item#{" active" if nav_active?("/thecyberpulse/releases")}" do %><span class="purple-168-text">/</span>releases<% end %>

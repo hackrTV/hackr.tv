@@ -94,8 +94,28 @@ RSpec.describe "Home page", type: :request do
       get "/"
 
       expect(response.body).to include('data-command="wire"', "(wire logs schedule)")
-      expect(response.body).not_to include("// FEATURED ARTISTS //", 'data-command="0"', 'data-command="fm"',
-        'data-command="vault"', 'data-command="codex"', "an artist index")
+      expect(response.body).not_to include('data-command="fm"', 'data-command="vault"', 'data-command="codex"')
+    end
+
+    it "lists an artist only while its own part is open, and closes the indices up" do
+      get "/"
+      expect(response.body).to include('data-command="0" href="/thecyberpulse"', 'data-command="1" href="/wavelength-zero"',
+        'data-command="2" href="/voiceprint"', "(0 1 2)")
+
+      SitePart.set!(:music, false)
+      get "/"
+      expect(response.body).to include("// FEATURED ARTISTS //", 'data-command="0" href="/thecyberpulse"', "(0)")
+      expect(response.body).not_to include('href="/wavelength-zero"', 'href="/voiceprint"', 'data-command="1"')
+
+      SitePart.set!(:music, true)
+      SitePart.set!(:thecyberpulse, false)
+      get "/"
+      expect(response.body).to include('data-command="0" href="/wavelength-zero"', 'data-command="1" href="/voiceprint"', "(0 1)")
+      expect(response.body).not_to include('href="/thecyberpulse"', 'data-command="2"')
+
+      SitePart.set!(:music, false)
+      get "/"
+      expect(response.body).not_to include("// FEATURED ARTISTS //", 'data-command="0"', "an artist index")
     end
 
     it "draws no empty section when every listed part is closed" do

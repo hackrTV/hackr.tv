@@ -80,8 +80,8 @@ minutes: 12
    TOOLS DISABLED` reply under the bar. Confirm the expectation matches
    the environment (ON locally, OFF in prod).
 9. Site parts: Meta/ → Parts (`/root/site_parts`, `parts` at any Meta
-   prompt). → A console ledger of the fourteen switchable parts of the
-   public site (hackr.fm, VIDZ, Schedule, The Codex, Hackr Handbook,
+   prompt). → A console ledger of the sixteen switchable parts of the
+   public site (hackr.fm, The.CyberPul.se, XERAEN, VIDZ, Schedule, The Codex, Hackr Handbook,
    Hackr Logs, Code, Timeline, The WIRE, Uplink, THE PULSE GRID,
    TACTICAL GRID, World Feed, Terminal): `[NN] · title over slug and
    what it covers · OPEN (green) / ADMINS ONLY (red) · [HISTORY]
@@ -96,7 +96,7 @@ minutes: 12
    it is closed the logged-out header menu has no Codex entry and its
    numbers close up (Logs takes Codex's number); the admin's menu keeps
    every entry. The per-part hidden states are in the area guides (10
-   step 14 for home and the menu, 14 step 12 for VIDZ against music, 15
+   step 14 for home and the menu, 14 step 12 for the artists and VIDZ against music, 15
    step 13 for the player bar). `[HISTORY]` on the row. → The two
    flips as UPDATE rows, `enabled: true > false` then `false > true`,
    naming you under BY; no `[EDIT]` on this history, `back` returns to

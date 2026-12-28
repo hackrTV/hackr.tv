@@ -13,6 +13,7 @@ RSpec.describe "Artist pages", type: :request do
       create(:release, :single, artist: artist, name: "Ghost Frequency", slug: "ghost-frequency", coming_soon: true)
       create(:hackr_stream, :livestream_with_vod, artist: artist, title: "Broadcast One")
       create(:hackr_stream, :with_vod, artist: create(:artist, :xeraen), title: "Chaddin Session", started_at: 3.days.ago)
+      SitePart.set!(:grid, true)
 
       get "/thecyberpulse"
 
@@ -51,6 +52,24 @@ RSpec.describe "Artist pages", type: :request do
       expect(response.body).to include("NONE CATALOGED")
       expect(response.body).to include("NONE ARCHIVED")
       expect(response.body).not_to include("INCOMING")
+    end
+
+    it "hides the rows and links whose target is closed, except for an admin" do
+      %i[music vidz xeraen].each { |key| SitePart.set!(key, false) }
+
+      get "/thecyberpulse"
+
+      expect(response.body).to include("// DESTINATIONS //", 'data-command="bio"', 'data-command="releases"', "(bio releases)")
+      expect(response.body).to include('<span class="console-val">XERAEN <span class="console-dim">· Ryker M. Pulse')
+      expect(response.body).not_to include('data-command="vidz"', 'data-command="vault"', 'data-command="grid"',
+        'data-command="xeraen"', 'data-command="fnet"', 'href="/xeraen"', '<span class="console-key">VIDZ</span>', "NONE ARCHIVED")
+
+      admin = create(:grid_hackr, :admin, password: "hackthegrid")
+      post "/grid/login", params: {hackr_alias: admin.hackr_alias, password: "hackthegrid"}
+      get "/thecyberpulse"
+
+      expect(response.body).to include("(bio releases vidz vault grid xeraen fnet)", '<span class="console-key">VIDZ</span>',
+        '<a class="console-link" href="/xeraen">XERAEN</a>')
     end
   end
 
@@ -161,6 +180,18 @@ RSpec.describe "Artist pages", type: :request do
       expect(response.body).to include("NONE CATALOGED")
       expect(response.body).not_to include("INCOMING")
     end
+
+    it "hides the rows and links whose target is closed" do
+      get "/xeraen"
+      expect(response.body).to include("(bio releases vault tcp fnet)", '<a class="console-link" href="/thecyberpulse">The.CyberPul.se</a>')
+
+      SitePart.set!(:music, false)
+      SitePart.set!(:thecyberpulse, false)
+      get "/xeraen"
+
+      expect(response.body).to include("// DESTINATIONS //", "(bio releases)", '<span class="console-val">The.CyberPul.se</span>')
+      expect(response.body).not_to include('data-command="vault"', 'data-command="tcp"', 'data-command="fnet"', 'href="/thecyberpulse"')
+    end
   end
 
   describe "GET /xeraen/bio" do
@@ -196,6 +227,17 @@ RSpec.describe "Artist pages", type: :request do
       expect(response.body).to include('data-command="xeraen"')
       expect(response.body).not_to include('data-command="bio"')
       expect(response.body).to include("[&lt;] XERAEN")
+    end
+
+    it "keeps the player row while music is closed" do
+      artist = create(:artist, :xeraen)
+      latest = create(:track, :with_audio, artist: artist, release: create(:release, artist: artist), title: "Omniwave Apex", featured: true)
+      SitePart.set!(:music, false)
+
+      get "/xeraen/bio"
+
+      expect(response.body).to include("data-player-id=\"#{latest.id}\"", "► PLAY", 'id="player-bar"', "(xeraen releases tcp)")
+      expect(response.body).not_to include('data-command="vault"', 'data-command="fnet"')
     end
 
     it "tunes when no featured track exists" do

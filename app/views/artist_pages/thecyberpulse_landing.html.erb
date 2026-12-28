@@ -24,7 +24,7 @@
     <div class="console-status">
       <div class="console-status-row console-line" data-terminal-target="line">
         <span class="console-key">HOSTS</span>
-        <span class="console-val"><%= link_to "XERAEN", "/xeraen", class: "console-link" %> <span class="console-dim">· Ryker M. Pulse · Synthia</span></span>
+        <span class="console-val"><%= link_to_if site_part_open?(:xeraen), "XERAEN", "/xeraen", class: "console-link" %> <span class="console-dim">· Ryker M. Pulse · Synthia</span></span>
       </div>
       <div class="console-status-row console-line" data-terminal-target="line">
         <span class="console-key">NETWORK</span>
@@ -59,6 +59,7 @@
           </span>
         </div>
       <% end %>
+      <% if site_part_open?(:vidz) %>
       <div class="console-status-row console-line" data-terminal-target="line">
         <span class="console-key">VIDZ</span>
         <span class="console-val">
@@ -71,6 +72,7 @@
           <% end %>
         </span>
       </div>
+      <% end %>
       <div class="console-status-row console-line" data-terminal-target="line">
         <span class="console-key">STATUS</span>
         <span class="console-val"><span class="xt-brand">● BROADCASTING</span> <span class="console-dim">· from <%= future_year %> — the signal is always on</span></span>

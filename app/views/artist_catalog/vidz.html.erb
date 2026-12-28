@@ -34,7 +34,7 @@
         <h1 class="console-bar-title"><%= @artist.name %></h1>
         <span class="console-bar-sub">VIDZ · VISUAL TRANSMISSIONS</span>
         <span class="console-bar-right">
-          <%= link_to "[<] #{console_home_tag(slug)}", "/#{slug}", class: "console-bar-link" %>
+          <% if site_path_open?("/#{slug}") %><%= link_to "[<] #{console_home_tag(slug)}", "/#{slug}", class: "console-bar-link" %><% end %>
           <%= link_to "[>] SCHEDULE", "/schedule", class: "console-bar-link" %>
         </span>
       </div>

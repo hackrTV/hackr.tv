@@ -7,9 +7,19 @@ RSpec.describe SitePart do
   describe ".states" do
     it "takes the registry defaults when there are no rows" do
       expect(described_class.states).to eq(
-        music: true, vidz: true, schedule: true, codex: true, handbook: true, logs: true, code: true,
-        timeline: true, wire: false, uplink: true, grid: false, tactical: false, feed: false, terminal: true
+        music: true, thecyberpulse: true, xeraen: true, vidz: true, schedule: true, codex: true, handbook: true,
+        logs: true, code: true, timeline: true, wire: false, uplink: true, grid: false, tactical: false,
+        feed: false, terminal: true
       )
+    end
+
+    it "keeps an artist's part independent of music" do
+      described_class.set!(:music, false)
+      expect(described_class.states).to include(music: false, thecyberpulse: true, xeraen: true)
+
+      described_class.set!(:music, true)
+      described_class.set!(:xeraen, false)
+      expect(described_class.states).to include(music: true, thecyberpulse: true, xeraen: false)
     end
 
     it "lets a row override its default" do
@@ -35,6 +45,23 @@ RSpec.describe SitePart do
       ActiveSupport::Notifications.subscribed(callback, "sql.active_record") { described_class.states }
 
       expect(queries.size).to eq(1)
+    end
+  end
+
+  describe ".for_artist" do
+    it "lists the artist parts" do
+      expect(described_class::ARTIST_KEYS).to eq(%i[thecyberpulse xeraen])
+    end
+
+    it "is the artist's own part, and music for every other artist" do
+      expect(described_class.for_artist("thecyberpulse")).to eq(:thecyberpulse)
+      expect(described_class.for_artist(:xeraen)).to eq(:xeraen)
+      expect(described_class.for_artist("wavelength-zero")).to eq(:music)
+    end
+
+    it "does not read a slug that equals another part's key as that part" do
+      expect(described_class.for_artist("code")).to eq(:music)
+      expect(described_class.for_artist("feed")).to eq(:music)
     end
   end
 

@@ -58,14 +58,39 @@ minutes: 15
     `/thecyberpulse/vidz…`; an XERAEN recording's page loads there.
 11. From `/schedule`, click a past stream's `[VOD]` link. → Lands on the
     vidz page via Turbo (player survives).
-12. **VIDZ and music are separate site parts** (admin on
-    `/root/site_parts`, a logged-out browser beside it). `[CLOSE]`
-    hackr.fm, leave VIDZ open. → Logged out, the header menu's
+12. **The.CyberPul.se, XERAEN, VIDZ and hackr.fm are separate site
+    parts** (admin on `/root/site_parts`, a logged-out browser and the
+    operative's beside it). `[CLOSE]` hackr.fm, leave the other three
+    open. → Both artists stay in the header menu with `/root` `/bio`
+    `/releases`; hackr.fm and FNet leave it. `/thecyberpulse`,
+    `/xeraen`, their bios, release ledgers, release and track pages all
+    load; `/fm`, `/vault`, `/f/net` and `/wavelength-zero` are "HACKR.FM
+    will open soon". On those artist screens there is no `[>] VAULT`, no
+    `[LISTEN]` row, no `[VAULT]` or `[FNET]` destination row (nor `[GRID]`
+    while the grid is closed), and the prompt hint lists only the tags
+    still shown; a release or track with no platform links has no
+    `// FREQUENCIES //` rule at all. Play a track from
+    `/xeraen/releases/<slug>`. → It plays in the player bar; the
+    operative's bar has no `+ Playlist` and a right-click on the row
+    offers Play / Go to Artist / Copy only. Let it run past 30 seconds
+    as the operative. → `POST /api/tracks/<id>/play_credit` answers 204
+    (403 for a track of any other artist), and opening `/xeraen/bio`
+    posts `bio_viewed` with 204. `/trackz` and `/trackz/<slug>` still
+    redirect to the artist's pages. `[CLOSE]` XERAEN. → `/xeraen*` is
+    "XERAEN will open soon", XERAEN.net leaves the menu, and on
+    `/thecyberpulse` the HOSTS row reads XERAEN as plain text with no
+    `[XERAEN]` destination row; The.CyberPul.se is untouched. `[OPEN]`
+    XERAEN, `[CLOSE]` The.CyberPul.se, leave VIDZ open. → The menu's
     The.CyberPul.se dropdown holds only `/vidz`; `/thecyberpulse/vidz`
-    and a recording page load and play (no player bar on them),
-    `/xeraen/vidz` still redirects there, and the page's own `[<] TCP`
-    and destination rows lead to "HACKR.FM will open soon". `[OPEN]`
-    hackr.fm and `[CLOSE]` VIDZ. → The dropdown keeps `/root` `/bio`
-    `/releases` and loses `/vidz`; `/thecyberpulse/vidz` is "VIDZ will
-    open soon"; the VIDZ rows on `/thecyberpulse` and the `[VOD]` links
-    on `/schedule` stay and lead to that page. `[OPEN]` VIDZ again.
+    and a recording page load and play, with no `[<] TCP` in the bar, no
+    `[TCP]` `[BIO]` `[RELEASES]` rows and the recording's ARTIST as
+    plain text; `/xeraen/vidz` still redirects there. `[OPEN]`
+    The.CyberPul.se and `[CLOSE]` VIDZ. → The dropdown keeps `/root`
+    `/bio` `/releases` and loses `/vidz`; `/thecyberpulse/vidz` is "VIDZ
+    will open soon"; the VIDZ status row and `[VIDZ]` destination on
+    `/thecyberpulse` and the `[▶ VIDEO]` / `[VOD]` links on the catalog
+    screens are gone, while the `[VOD]` links on `/schedule` stay and
+    lead to that page. `[OPEN]` hackr.fm and `[CLOSE]` XERAEN. → The
+    vault still lists and plays XERAEN's tracks and credits them; "Go to
+    Artist" leads to "XERAEN will open soon". As admin every row and
+    link is present throughout. `[OPEN]` everything again.

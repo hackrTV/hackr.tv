@@ -395,6 +395,7 @@ RSpec.describe "Artist catalog pages", type: :request do
       ep = create(:release, :ep, artist: tcp, name: "Neon Signals", slug: "neon-signals", release_date: Date.new(2125, 3, 3))
       track = create(:track, :with_audio, artist: tcp, release: ep, title: "Neon Drift", duration: "3:45")
       create(:track, artist: tcp, release: ep, title: "Static Bloom", track_number: 2, duration: "4:02") # two tracks: a release screen, not a single
+      SitePart.set!(:grid, true)
 
       get "/thecyberpulse/releases"
 
@@ -422,6 +423,67 @@ RSpec.describe "Artist catalog pages", type: :request do
       expect(response.body).not_to include("TRACK INFO")
       expect(response.body).to include("[&lt;] NEON SIGNALS")
       expect(response.body).to include('data-command="tcp"')
+    end
+
+    describe "with music, VIDZ and the other artist closed" do
+      let(:ep) { create(:release, :ep, artist: xeraen, name: "XORDIUM", slug: "xordium", release_date: Date.new(2124, 10, 17)) }
+      let!(:track) { create(:track, :with_audio, :without_streaming_links, artist: xeraen, release: ep, title: "Power To The Hackrs") }
+      let!(:linked) do
+        create(:track, :with_audio, artist: xeraen, release: ep, title: "Settle The Score", track_number: 2,
+          streaming_links: {"spotify" => "https://open.spotify.com/track/1"})
+      end
+
+      before do
+        create(:hackr_stream, artist: xeraen, track_slug: track.slug, title: "Chaddin Session",
+          vod_url: "https://www.youtube.com/embed/dQw4w9WgXcQ")
+        create(:hackr_stream, artist: xeraen, track_slug: linked.slug, title: "Second Session",
+          vod_url: "https://www.youtube.com/embed/dQw4w9WgXcQ")
+        %i[music vidz thecyberpulse].each { |key| SitePart.set!(key, false) }
+      end
+
+      it "hides the vault and closed destinations on the ledger" do
+        get "/xeraen/releases"
+
+        expect(response.body).to include("[&lt;] XERAEN", "(01)", "(xeraen bio)", 'id="player-bar"')
+        expect(response.body).not_to include("[&gt;] VAULT", 'href="/vault', 'data-command="vault"', 'data-command="tcp"', 'data-command="fnet"')
+      end
+
+      it "hides the vault and VIDEO links on a release and keeps its player rows" do
+        get "/xeraen/releases/xordium"
+
+        expect(response.body).to include("data-player-id=\"#{track.id}\"", "data-player-url=", "► PLAY", "// FREQUENCIES //", "[SP]", "(xeraen bio releases)")
+        expect(response.body).not_to include("[&gt;] VAULT", "[LISTEN]", "[▶ VIDEO]", 'href="/vault', "/thecyberpulse/vidz")
+      end
+
+      it "draws no FREQUENCIES rule on a release or track left without a row" do
+        linked.update!(streaming_links: nil)
+
+        get "/xeraen/releases/xordium"
+        expect(response.body).to include("// TRACKS //", "// DESTINATIONS //")
+        expect(response.body).not_to include("// FREQUENCIES //", "Streaming frequencies")
+
+        get "/xeraen/trackz/#{track.slug}"
+        expect(response.body).to include("data-player-id=\"#{track.id}\"", "► PLAY", "// ALSO ON XORDIUM //")
+        expect(response.body).not_to include("// FREQUENCIES //", "[&gt;] VAULT", "[LISTEN]", "[▶ VIDEO]", "[VOD]", "/thecyberpulse/vidz")
+      end
+
+      it "keeps a track's platform rows under FREQUENCIES" do
+        get "/xeraen/trackz/#{linked.slug}"
+
+        expect(response.body).to include("// FREQUENCIES //", "[SP]", "► PLAY")
+        expect(response.body).not_to include("[LISTEN]", "[VOD]", "[▶ VIDEO]")
+      end
+
+      it "shows an admin every link" do
+        admin = create(:grid_hackr, :admin, password: "hackthegrid")
+        post "/grid/login", params: {hackr_alias: admin.hackr_alias, password: "hackthegrid"}
+
+        get "/xeraen/releases/xordium"
+        expect(response.body).to include("[&gt;] VAULT", "[LISTEN]", "[▶ VIDEO]", "(xeraen bio releases vault tcp fnet)")
+
+        get "/xeraen/trackz/#{track.slug}"
+        expect(response.body).to include("[&gt;] VAULT", "[LISTEN]", "[▶ VIDEO]", "[VOD]")
+      end
     end
 
     it "leaves the other slugs on the shared catalog" do
@@ -539,6 +601,35 @@ RSpec.describe "Artist catalog pages", type: :request do
       expect(response.body).to include('class="console console--thecyberpulse cc-vidz"')
       expect(response.body).to include("Chaddin Session")
       expect(response.body).not_to include("Guest Set")
+    end
+  end
+
+  describe "the VIDZ screens while The.CyberPul.se's own part is closed" do
+    let!(:stream) { create(:hackr_stream, artist: tcp, title: "Broadcast One", vod_url: "https://www.youtube.com/embed/dQw4w9WgXcQ") }
+
+    it "drops the links into the closed pages and keeps the open destinations" do
+      get "/thecyberpulse/vidz"
+      expect(response.body).to include("[&lt;] TCP", "(01)", "(tcp bio releases vault xeraen fnet)")
+
+      SitePart.set!(:thecyberpulse, false)
+      get "/thecyberpulse/vidz"
+
+      expect(response.body).to include("Broadcast One", "[&gt;] SCHEDULE", "// DESTINATIONS //", "(vault xeraen fnet)")
+      expect(response.body).not_to include("[&lt;] TCP", 'data-command="tcp"', 'data-command="bio"', 'data-command="releases"', 'href="/thecyberpulse"')
+
+      get "/thecyberpulse/vidz/#{stream.id}"
+
+      expect(response.body).to include("[&lt;] VIDZ", '<span class="console-val">The.CyberPul.se</span>', "(vidz vault xeraen fnet)")
+      expect(response.body).not_to include('href="/thecyberpulse"')
+    end
+
+    it "draws no DESTINATIONS rule and no tag hint when every target is closed" do
+      (SitePart::PARTS.keys - [:vidz]).each { |key| SitePart.set!(key, false) }
+
+      get "/thecyberpulse/vidz"
+
+      expect(response.body).to include("Broadcast One", "type a recording number", "(01)", " · enter · ? help")
+      expect(response.body).not_to include("// DESTINATIONS //", "type a tag", " or ")
     end
   end
 

@@ -49,7 +49,7 @@
              data-action="player#volumeInput">
     </div>
 
-    <% if logged_in? %>
+    <% if logged_in? && site_part_open?(:music) %>
       <div class="player-add-to-playlist" data-controller="add-to-playlist"
            data-add-to-playlist-direction-value="up" data-player-target="addToPlaylist">
         <button class="tui-button add-to-playlist__toggle" data-action="add-to-playlist#toggle">+ Playlist</button>

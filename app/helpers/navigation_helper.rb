@@ -29,8 +29,8 @@ module NavigationHelper
     @nav_items ||= NAV_ORDER.select do |entry|
       case entry
       when :home, :grid then true
-      when :cyberpulse then site_part_open?(:music) || site_part_open?(:vidz)
-      when :xeraen, :fm, :fnet then site_part_open?(:music)
+      when :cyberpulse then site_part_open?(:thecyberpulse) || site_part_open?(:vidz)
+      when :fm, :fnet then site_part_open?(:music)
       when :uplink, :handbook then logged_in? && site_part_open?(entry)
       when :root then admin_hackr?
       else site_part_open?(entry)

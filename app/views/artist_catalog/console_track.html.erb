@@ -43,7 +43,7 @@
   <%# A single carries its release's frequencies too; the track's own win a shared platform. %>
   <% sorted_links = sorted_streaming_links(single ? (release.streaming_links || {}).merge(@track.streaming_links || {}) : (@track.streaming_links || {})) %>
   <%# Only recordings with a VIDZ page (vod_page_path: a vod_url on an archive artist); a stream without one would be a 404 link. %>
-  <% vods = @track.hackr_streams.select { |stream| vod_page_path(stream) } %>
+  <% vods = site_part_open?(:vidz) ? @track.hackr_streams.select { |stream| vod_page_path(stream) } : [] %>
   <% siblings = @release_tracks.reject { |t| t.id == @track.id } %>
   <% sibling_numbers = siblings.map { |t| format("%02d", t.track_number.to_i) } %>
   <% released_on = @track.release_date || release.release_date %>
@@ -61,7 +61,7 @@
           <% else %>
             <%= link_to "[<] #{release.name.upcase}", release_path, class: "console-bar-link" %>
           <% end %>
-          <%= link_to "[>] VAULT", vault_path(filter: @track.title), class: "console-bar-link" %>
+          <% if site_part_open?(:music) %><%= link_to "[>] VAULT", vault_path(filter: @track.title), class: "console-bar-link" %><% end %>
         </span>
       </div>
 
@@ -154,13 +154,16 @@
         <div class="xt-prose"><p class="console-line" data-terminal-target="line"><%= release.notes %></p></div>
       <% end %>
 
+      <% if site_part_open?(:music) || sorted_links.any? || vods.any? %>
       <div class="console-rule console-line" data-terminal-target="line"><span>// FREQUENCIES //</span></div>
       <section class="console-section" aria-label="Frequencies">
+        <% if site_part_open?(:music) %>
         <div class="console-row console-line" data-terminal-target="line">
           <span class="console-tag">[LISTEN]</span>
           <%= link_to "Pulse Vault", vault_path(filter: @track.title), class: "console-link", data: {command: "listen"} %>
           <span class="console-desc">This track in the vault</span>
         </div>
+        <% end %>
         <% sorted_links.each do |platform, url| %>
           <div class="console-row console-line" data-terminal-target="line">
             <span class="console-tag">[<%= streaming_tag(platform) %>]</span>
@@ -176,6 +179,7 @@
           </div>
         <% end %>
       </section>
+      <% end %>
 
       <% if siblings.any? %>
         <div class="console-rule console-line" data-terminal-target="line"><span>// ALSO ON <%= release.name.upcase %> //</span></div>

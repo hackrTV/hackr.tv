@@ -47,7 +47,7 @@
       <div class="console-status">
         <div class="console-status-row console-line" data-terminal-target="line">
           <span class="console-key">ARTIST</span>
-          <span class="console-val"><%= link_to @vod.artist.name, "/#{@vod.artist.slug}", class: "console-link" %></span>
+          <span class="console-val"><%= link_to_if site_path_open?("/#{@vod.artist.slug}"), @vod.artist.name, "/#{@vod.artist.slug}", class: "console-link" %></span>
         </div>
         <div class="console-status-row console-line" data-terminal-target="line">
           <span class="console-key">RECORDED</span>
