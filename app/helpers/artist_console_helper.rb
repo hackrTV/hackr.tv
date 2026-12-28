@@ -34,12 +34,12 @@ module ArtistConsoleHelper
   }.freeze
 
   def console_destinations(slug)
-    CONSOLE_DESTINATIONS.fetch(slug.to_s, [])
+    CONSOLE_DESTINATIONS.fetch(slug.to_s, []).select { |_, href| site_path_open?(href) }
   end
 
   # "XERAEN" / "TCP" — the catalog screens' "[<]" label.
   def console_home_tag(slug)
-    console_destinations(slug).dig(0, 0) || slug.to_s.upcase
+    CONSOLE_DESTINATIONS.dig(slug.to_s, 0, 0) || slug.to_s.upcase
   end
 
   # The prompt's hint: "type a track number (01 02) or type a tag (bio
@@ -48,9 +48,9 @@ module ArtistConsoleHelper
   def console_prompt_hint(slug, except: nil, numbers: [], noun: "a track number")
     tags = console_destinations(slug).map(&:first).reject { |t| t == except }.map(&:downcase)
     parts = []
-    parts << safe_join(["type #{noun} ", tag.span("(#{numbers.join(" ")})", class: "console-dim"), " or "]) if numbers.any?
-    parts << "type a tag " << tag.span("(#{tags.join(" ")})", class: "console-dim") << " · enter · ? help"
-    safe_join(parts)
+    parts << safe_join(["type #{noun} ", tag.span("(#{numbers.join(" ")})", class: "console-dim")]) if numbers.any?
+    parts << safe_join(["type a tag ", tag.span("(#{tags.join(" ")})", class: "console-dim")]) if tags.any?
+    safe_join([safe_join(parts, " or "), (" · enter · " if parts.any?), "? help"])
   end
 
   # Where a release opens on the console: a single (Release#single? — one

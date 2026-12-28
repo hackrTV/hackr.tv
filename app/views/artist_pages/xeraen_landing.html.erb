@@ -30,7 +30,7 @@
       </div>
       <div class="console-status-row console-line" data-terminal-target="line">
         <span class="console-key">VOICE OF</span>
-        <span class="console-val"><%= link_to "The.CyberPul.se", "/thecyberpulse", class: "console-link" %></span>
+        <span class="console-val"><%= link_to_if site_part_open?(:thecyberpulse), "The.CyberPul.se", "/thecyberpulse", class: "console-link" %></span>
       </div>
       <div class="console-status-row console-line" data-terminal-target="line">
         <span class="console-key">SIGNAL</span>

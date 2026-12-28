@@ -28,10 +28,10 @@ RSpec.describe "Admin site parts", type: :request do
     SitePart::PARTS.each do |key, part|
       expect(body).to include(ERB::Util.html_escape(part[:title]), %(action="/root/site_parts/#{key}/toggle"))
     end
-    expect(body).to include("14 parts", "10 open", "4 admins only")
+    expect(body).to include("16 parts", "12 open", "4 admins only")
     expect(body.scan("ADMINS ONLY").size).to eq(4)
     expect(body.scan("[OPEN]").size).to eq(4)
-    expect(body.scan("[CLOSE]").size).to eq(10)
+    expect(body.scan("[CLOSE]").size).to eq(12)
     expect(body).to include('data-confirm="Close hackr.fm to everyone but admins?"')
     expect(body).not_to include("[HISTORY]", "[PARTS]")
     expect(body).to include("[FLAGS]")

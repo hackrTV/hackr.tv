@@ -23,9 +23,10 @@ RSpec.describe "Site gate", type: :request do
   end
 
   pages = {
-    music: "/fm", vidz: "/thecyberpulse/vidz", schedule: "/schedule", codex: "/codex", handbook: "/handbook",
-    logs: "/logs", code: "/code", timeline: "/timeline", wire: "/wire", uplink: "/uplink", grid: "/grid",
-    tactical: "/grid/1337", feed: "/feed", terminal: "/terminal"
+    music: "/fm", thecyberpulse: "/thecyberpulse", xeraen: "/xeraen", vidz: "/thecyberpulse/vidz",
+    schedule: "/schedule", codex: "/codex", handbook: "/handbook", logs: "/logs", code: "/code",
+    timeline: "/timeline", wire: "/wire", uplink: "/uplink", grid: "/grid", tactical: "/grid/1337",
+    feed: "/feed", terminal: "/terminal"
   }
 
   it "has a page for every part" do
@@ -252,11 +253,56 @@ RSpec.describe "Site gate", type: :request do
     end
   end
 
-  describe "music and vidz" do
+  describe "music, the artists and vidz" do
+    let!(:xeraen) { create(:artist, slug: "xeraen", name: "XERAEN") }
     let!(:recording) { create(:hackr_stream, :livestream_with_vod, artist: tcp, title: "Broadcast One") }
+    let(:release) { create(:release, artist: xeraen, name: "Omniwave One") }
+    let!(:track) { create(:track, artist: xeraen, release: release, title: "First Signal") }
+    let!(:sibling) { create(:track, artist: xeraen, release: release, title: "Second Signal", track_number: 2) }
 
-    it "serves the recordings while music is closed" do
+    it "serves each artist's landing, bio and catalog while music is closed" do
       SitePart.set!(:music, false)
+
+      ["/thecyberpulse", "/thecyberpulse/bio", "/thecyberpulse/releases", "/xeraen", "/xeraen/bio",
+        "/xeraen/releases", "/xeraen/releases/#{release.slug}", "/xeraen/trackz/#{track.slug}"].each do |path|
+        get path
+        expect(response).to have_http_status(:ok), path
+        expect(response.body).not_to include("will open soon"), path
+      end
+
+      ["/fm", "/vault", "/f/net", "/wavelength-zero", "/wavelength-zero/releases"].each do |path|
+        get path
+        expect(response.body).to include(%(<h1 class="grid-coming-soon-title">hackr.fm</h1>)), path
+      end
+    end
+
+    it "closes one artist without the other, and without music" do
+      SitePart.set!(:xeraen, false)
+
+      ["/xeraen", "/xeraen/bio", "/xeraen/releases", "/xeraen/releases/#{release.slug}",
+        "/xeraen/trackz/#{track.slug}"].each do |path|
+        get path
+        expect(response.body).to include(%(<h1 class="grid-coming-soon-title">XERAEN</h1>)), path
+      end
+
+      ["/thecyberpulse", "/thecyberpulse/releases", "/fm", "/vault"].each do |path|
+        get path
+        expect(response).to have_http_status(:ok), path
+        expect(response.body).not_to include("will open soon"), path
+      end
+
+      SitePart.set!(:xeraen, true)
+      SitePart.set!(:thecyberpulse, false)
+      get "/thecyberpulse/bio"
+      expect(response.body).to include(%(<h1 class="grid-coming-soon-title">The.CyberPul.se</h1>))
+      get "/xeraen"
+      expect(response.body).not_to include("will open soon")
+    end
+
+    it "serves the recordings while music and the artists are closed" do
+      SitePart.set!(:music, false)
+      SitePart.set!(:thecyberpulse, false)
+      SitePart.set!(:xeraen, false)
 
       get "/thecyberpulse/vidz"
       expect(response.body).to include("Broadcast One")
@@ -269,6 +315,8 @@ RSpec.describe "Site gate", type: :request do
       post "/api/artists/thecyberpulse/vods/#{recording.id}/watch"
       expect(response).to have_http_status(:no_content)
 
+      get "/fm"
+      expect(response.body).to include("will open soon")
       get "/thecyberpulse"
       expect(response.body).to include("will open soon")
       get "/thecyberpulse/releases"
@@ -278,7 +326,7 @@ RSpec.describe "Site gate", type: :request do
       expect(response).to redirect_to("/thecyberpulse/vidz")
     end
 
-    it "serves music while the recordings are closed" do
+    it "serves music and the artists while the recordings are closed" do
       SitePart.set!(:vidz, false)
 
       get "/thecyberpulse"
@@ -295,6 +343,105 @@ RSpec.describe "Site gate", type: :request do
 
       get "/xeraen/vidz/#{recording.id}"
       expect(response).to redirect_to("/thecyberpulse/vidz/#{recording.id}")
+    end
+
+    it "redirects the legacy /trackz paths with every part closed" do
+      set_all!(false)
+
+      get "/trackz"
+      expect(response).to redirect_to("/thecyberpulse/releases")
+      get "/trackz/#{track.slug}"
+      expect(response).to redirect_to("/xeraen/trackz/#{track.slug}")
+
+      follow_redirect!
+      expect(response.body).to include(%(<h1 class="grid-coming-soon-title">XERAEN</h1>))
+    end
+
+    it "keeps /sector/x on music" do
+      SitePart.set!(:music, false)
+      get "/sector/x"
+      expect(response.body).to include(%(<h1 class="grid-coming-soon-title">hackr.fm</h1>))
+
+      SitePart.set!(:music, true)
+      SitePart.set!(:thecyberpulse, false)
+      SitePart.set!(:xeraen, false)
+      get "/sector/x"
+      expect(response).to have_http_status(:ok)
+      expect(response.body).not_to include("will open soon")
+    end
+
+    describe "play and bio credit" do
+      let(:other) { create(:artist, slug: "system-rot", name: "System Rot") }
+      let!(:other_track) { create(:track, artist: other, release: create(:release, artist: other)) }
+
+      it "records for an open artist while music is closed" do
+        SitePart.set!(:music, false)
+        log_in!(hackr)
+
+        expect { post "/api/tracks/#{track.id}/play_credit" }.to change(GridHackrTrackPlay, :count).by(1)
+        expect(response).to have_http_status(:no_content)
+        expect { post "/api/artists/xeraen/bio_viewed" }.to change(HackrPageView, :count).by(1)
+        expect(response).to have_http_status(:no_content)
+      end
+
+      it "refuses with 403 and records nothing while the artist and music are both closed" do
+        SitePart.set!(:music, false)
+        SitePart.set!(:xeraen, false)
+        log_in!(hackr)
+
+        expect { post "/api/tracks/#{track.id}/play_credit" }.not_to change(GridHackrTrackPlay, :count)
+        expect(response).to have_http_status(:forbidden)
+        expect { post "/api/artists/xeraen/bio_viewed" }.not_to change(HackrPageView, :count)
+        expect(response).to have_http_status(:forbidden)
+      end
+
+      it "records while music is open, whatever the artist's own switch says" do
+        SitePart.set!(:xeraen, false)
+        log_in!(hackr)
+
+        expect { post "/api/tracks/#{track.id}/play_credit" }.to change(GridHackrTrackPlay, :count).by(1)
+        expect(response).to have_http_status(:no_content)
+        expect { post "/api/artists/xeraen/bio_viewed" }.to change(HackrPageView, :count).by(1)
+        expect(response).to have_http_status(:no_content)
+      end
+
+      it "refuses another artist's track and bio while music is closed" do
+        SitePart.set!(:music, false)
+        log_in!(hackr)
+
+        expect { post "/api/tracks/#{other_track.id}/play_credit" }.not_to change(GridHackrTrackPlay, :count)
+        expect(response).to have_http_status(:forbidden)
+        expect { post "/api/artists/system-rot/bio_viewed" }.not_to change(HackrPageView, :count)
+        expect(response).to have_http_status(:forbidden)
+      end
+
+      it "answers an anonymous call 204 and records nothing, open or closed" do
+        set_all!(false)
+
+        expect { post "/api/tracks/#{track.id}/play_credit" }.not_to change(GridHackrTrackPlay, :count)
+        expect(response).to have_http_status(:no_content)
+        expect { post "/api/artists/xeraen/bio_viewed" }.not_to change(HackrPageView, :count)
+        expect(response).to have_http_status(:no_content)
+      end
+
+      it "records for an admin with everything closed" do
+        set_all!(false)
+        log_in!(admin)
+
+        expect { post "/api/tracks/#{other_track.id}/play_credit" }.to change(GridHackrTrackPlay, :count).by(1)
+        expect(response).to have_http_status(:no_content)
+        expect { post "/api/artists/xeraen/bio_viewed" }.to change(HackrPageView, :count).by(1)
+        expect(response).to have_http_status(:no_content)
+      end
+
+      it "keeps the other artist and track JSON on music" do
+        SitePart.set!(:music, false)
+
+        ["/api/tracks", "/api/tracks/#{track.id}", "/api/artists", "/api/artists/xeraen", "/api/artists/xeraen/tracks"].each do |path|
+          get path
+          expect(response).to have_http_status(:forbidden), path
+        end
+      end
     end
   end
 

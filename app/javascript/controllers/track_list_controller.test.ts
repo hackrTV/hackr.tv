@@ -75,7 +75,7 @@ describe('TrackListController', () => {
     document.body.innerHTML = ''
     await Promise.resolve()
     application?.stop()
-    document.head.querySelector('meta[name="current-hackr-id"]')?.remove()
+    document.head.querySelectorAll('meta[name="current-hackr-id"], meta[name="playlists-open"]').forEach((m) => m.remove())
     document.querySelectorAll('.track-context-menu').forEach((m) => m.remove())
     vi.restoreAllMocks()
   })
@@ -204,9 +204,29 @@ describe('TrackListController', () => {
     expect(menu.querySelector('.track-context-menu__header')).toBeNull()
   })
 
-  it('shows the playlist section when logged in and closes on outside mousedown', async () => {
+  it('leaves the playlist section out for a logged-in viewer while playlists are closed', async () => {
     const meta = document.createElement('meta')
     meta.name = 'current-hackr-id'
+    document.head.appendChild(meta)
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+
+    start()
+    await Promise.resolve()
+
+    rows()[0]!.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 10, clientY: 10 }))
+    await Promise.resolve()
+
+    const menu = document.querySelector('.track-context-menu')!
+    expect(menu.querySelectorAll('.track-context-menu__item')).toHaveLength(3)
+    expect(menu.querySelector('.track-context-menu__header')).toBeNull()
+    expect(fetchMock).not.toHaveBeenCalled()
+    vi.unstubAllGlobals()
+  })
+
+  it('shows the playlist section while playlists are open and closes on outside mousedown', async () => {
+    const meta = document.createElement('meta')
+    meta.name = 'playlists-open'
     document.head.appendChild(meta)
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,

@@ -4,7 +4,7 @@ module SiteGate
   extend ActiveSupport::Concern
 
   included do
-    helper_method :site_part_open?
+    helper_method :site_part_open?, :site_path_open?
   end
 
   private
@@ -32,6 +32,15 @@ module SiteGate
 
   def site_part_open?(key)
     admin_hackr? || site_part_states.fetch(key)
+  end
+
+  def site_path_open?(path)
+    key = Rails.application.routes.recognize_path(path.split("?").first)[:site_part]
+    key.nil? || site_part_open?(key.to_sym)
+  end
+
+  def artist_part_open?(artist)
+    site_part_open?(:music) || site_part_open?(SitePart.for_artist(artist.slug))
   end
 
   def site_part_states

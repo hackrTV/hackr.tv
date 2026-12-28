@@ -77,15 +77,29 @@ RSpec.describe NavigationHelper, type: :helper do
       SitePart.set!(:codex, false)
       view_as
 
-      expect(numbers).to eq(home: 0, cyberpulse: 1, timeline: 2, logs: 3, grid: 4)
+      expect(numbers).to eq(home: 0, cyberpulse: 1, xeraen: 2, timeline: 3, logs: 4, grid: 5)
     end
 
-    it "drops The.CyberPul.se only when music and VIDZ are both closed" do
-      SitePart.set!(:music, false)
+    it "keeps The.CyberPul.se for its recordings while its own part is closed" do
+      SitePart.set!(:thecyberpulse, false)
+      view_as
+
+      expect(helper.nav_number(:cyberpulse)).to eq(1)
+    end
+
+    it "drops The.CyberPul.se only when its own part and VIDZ are both closed" do
+      SitePart.set!(:thecyberpulse, false)
       SitePart.set!(:vidz, false)
       view_as
 
-      expect(helper.nav_number(:cyberpulse)).to be_nil
+      expect(numbers).to eq(home: 0, xeraen: 1, fm: 2, fnet: 3, timeline: 4, codex: 5, logs: 6, grid: 7)
+    end
+
+    it "drops XERAEN with its own part, whatever music says" do
+      SitePart.set!(:xeraen, false)
+      view_as
+
+      expect(numbers).to eq(home: 0, cyberpulse: 1, fm: 2, fnet: 3, timeline: 4, codex: 5, logs: 6, grid: 7)
     end
   end
 

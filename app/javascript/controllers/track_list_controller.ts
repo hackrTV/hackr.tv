@@ -183,8 +183,8 @@ export default class extends Controller {
     this.menu = null
   }
 
-  private loggedIn (): boolean {
-    return document.querySelector('meta[name="current-hackr-id"]') !== null
+  private playlistsOpen (): boolean {
+    return document.querySelector('meta[name="playlists-open"]') !== null
   }
 
   private buildMenu (row: HTMLElement): HTMLElement {
@@ -216,7 +216,7 @@ export default class extends Controller {
     addItem('Go to Artist', '→', artistPath === '', () => { window.location.href = artistPath })
     addItem('Copy Track Title', '⎘', false, () => { void navigator.clipboard.writeText(title) })
 
-    if (this.loggedIn() && track) {
+    if (this.playlistsOpen() && track) {
       const separator = document.createElement('div')
       separator.className = 'track-context-menu__separator'
       menu.appendChild(separator)

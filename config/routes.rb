@@ -23,7 +23,7 @@ Rails.application.routes.draw do
     the-pulse-grid]
 
   %w[thecyberpulse xeraen].each do |artist_slug|
-    scope artist_slug, defaults: {artist_slug: artist_slug, site_part: "music"} do
+    scope artist_slug, defaults: {artist_slug: artist_slug, site_part: artist_slug} do
       get "/", to: "artist_pages##{artist_slug}_landing"
       get "bio", to: "artist_pages##{artist_slug}_bio"
     end
@@ -40,7 +40,7 @@ Rails.application.routes.draw do
   end
 
   artist_slugs.each do |artist_slug|
-    scope artist_slug, defaults: {artist_slug: artist_slug, site_part: "music"} do
+    scope artist_slug, defaults: {artist_slug: artist_slug, site_part: SitePart.for_artist(artist_slug).to_s} do
       get "releases", to: "artist_catalog#releases"
       get "releases/:id", to: "artist_catalog#release"
       get "trackz/:id", to: "artist_catalog#track"
@@ -51,8 +51,8 @@ Rails.application.routes.draw do
   get "sector/x", to: "artist_pages#sector_x", as: :sector_x, defaults: {site_part: "music"}
 
   # Legacy routes for backward compatibility (redirects to new paths)
-  get "trackz", to: "tracks#legacy_redirect", as: :legacy_tracks, defaults: {site_part: "music"}
-  get "trackz/:id", to: "tracks#legacy_redirect_show", as: :legacy_track, defaults: {site_part: "music"}
+  get "trackz", to: "tracks#legacy_redirect", as: :legacy_tracks
+  get "trackz/:id", to: "tracks#legacy_redirect_show", as: :legacy_track
 
   # THE PULSE GRID routes. Terminal (/grid, Phase 6a), tactical
   # (/grid/1337, Phase 6b–6d), and auth + account pages (Phase 2) are all
@@ -249,14 +249,13 @@ Rails.application.routes.draw do
   namespace :api, defaults: {format: :json} do
     resources :artists, only: %i[index show], defaults: {site_part: "music"} do
       resources :tracks, only: [:index]
-      member do
-        post :bio_viewed
-      end
     end
-    resources :tracks, only: %i[index show], defaults: {site_part: "music"} do
-      member do
-        post :play_credit
-      end
+    resources :tracks, only: %i[index show], defaults: {site_part: "music"}
+    resources :artists, only: [] do
+      post :bio_viewed, on: :member
+    end
+    resources :tracks, only: [] do
+      post :play_credit, on: :member
     end
     get "radio_stations", to: "radio#index", defaults: {site_part: "music"}
     get "radio_stations/:id/playlists", to: "radio#station_playlists", defaults: {site_part: "music"}

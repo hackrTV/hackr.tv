@@ -10,11 +10,11 @@
     typed is served; without scripting the screen is simply visible.
     Assigns: @next_scheduled, @last_broadcast (HomeController). %>
 <% year = Time.current.year %>
-<% artists = site_part_open?(:music) ? [
-  ["0", "/thecyberpulse", "The.CyberPul.se", "Flagship Standard Bearers of the Hackrs of CyberSpace"],
-  ["1", "/wavelength-zero", "Wavelength Zero", "Emotive Signal refraction"],
-  ["2", "/voiceprint", "Voiceprint", "Archived human expression"]
-] : [] %>
+<% artists = [
+  ["/thecyberpulse", "The.CyberPul.se", "Flagship Standard Bearers of the Hackrs of CyberSpace"],
+  ["/wavelength-zero", "Wavelength Zero", "Emotive Signal refraction"],
+  ["/voiceprint", "Voiceprint", "Archived human expression"]
+].select { |href, *| site_path_open?(href) }.each_with_index.map { |row, i| [i.to_s, *row] } %>
 <% services = [
   (["FM", "/fm", "hackr.fm", "Radio & music streaming"] if site_part_open?(:music)),
   (["VAULT", "/vault", "Pulse Vault", "The hackr.fm track archive"] if site_part_open?(:music)),

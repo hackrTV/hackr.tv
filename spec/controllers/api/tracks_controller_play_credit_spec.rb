@@ -55,6 +55,15 @@ RSpec.describe Api::TracksController, type: :controller do
         expect(response).to have_http_status(:unprocessable_entity)
         expect(GridHackrTrackPlay.count).to eq(0)
       end
+
+      it "refuses credit while neither music nor the artist's own part is open" do
+        SitePart.set!(:music, false)
+
+        expect {
+          post :play_credit, params: {id: track.slug}, format: :json
+        }.not_to change { GridHackrTrackPlay.count }
+        expect(response).to have_http_status(:forbidden)
+      end
     end
   end
 end

@@ -74,12 +74,17 @@ minutes: 15
     dropdown holds no grid pages (`/terminal` `/login` `/register` logged
     out; `/terminal` `/identity` `/playlists` `/code` logged in), and the
     menu numbers run without a gap (logged out `0`–`8`, the operative
-    `0`–`10`). `[CLOSE]` hackr.fm and reload `/`. → XERAEN.net, hackr.fm
-    and FNet leave the menu, The.CyberPul.se keeps only `/vidz`, the
-    numbers close up, `// FEATURED ARTISTS //` and the `[FM]` `[VAULT]`
-    rows are gone, the prompt hint no longer offers an artist index, and
-    there is no player bar (`#player-bar` is not in the page). `[CLOSE]`
-    VIDZ too. → The.CyberPul.se leaves the menu and LAST TX opens
+    `0`–`10`). `[CLOSE]` hackr.fm and reload `/`. → hackr.fm and FNet
+    leave the menu and the numbers close up; The.CyberPul.se and
+    XERAEN.net stay. `// FEATURED ARTISTS //` keeps only `[0]`
+    The.CyberPul.se, the `[FM]` `[VAULT]` rows are gone, and the player
+    bar is still in the page. `[CLOSE]` XERAEN. → XERAEN.net leaves the
+    menu. `[CLOSE]` The.CyberPul.se. → Its dropdown keeps only `/vidz`,
+    `// FEATURED ARTISTS //` is gone, the prompt hint no longer offers an
+    artist index, and there is no player bar (`#player-bar` is not in
+    the page). With hackr.fm open and The.CyberPul.se closed instead,
+    the section lists Wavelength Zero as `[0]` and Voiceprint as `[1]`.
+    `[CLOSE]` VIDZ too. → The.CyberPul.se leaves the menu and LAST TX opens
     `/schedule` with no `· VOD` mark. `[CLOSE]` The Codex, Hackr Logs and
     Schedule in turn. → Each row and menu entry goes (the home dropdown
     loses `/schedule`). `[CLOSE]` Terminal. → `/terminal` leaves the grid

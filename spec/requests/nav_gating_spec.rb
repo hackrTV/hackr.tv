@@ -106,17 +106,16 @@ RSpec.describe "Nav gating", type: :request do
     halves.each { |half| expect(half).not_to include(link("/code"), link("/fm/playlists")) }
   end
 
-  it "shares The.CyberPul.se between music and VIDZ" do
-    SitePart.set!(:music, false)
+  it "shares The.CyberPul.se between its own part and VIDZ" do
+    SitePart.set!(:thecyberpulse, false)
     halves.each do |half|
-      expect(half).to include(link("/thecyberpulse/vidz"))
+      expect(half).to include(link("/thecyberpulse/vidz"), link("/xeraen"), link("/fm"))
       expect(half).to match(/1(<\/span>&nbsp;The\.CyberPul\.se|\. THE\.CYBERPUL\.SE)/)
-      expect(half).not_to include(link("/thecyberpulse"), link("/thecyberpulse/bio"), link("/thecyberpulse/releases"),
-        link("/xeraen"), link("/fm"), link("/vault"), link("/f/net"))
-      expect(numbers(half)).to eq((0..5).to_a)
+      expect(half).not_to include(link("/thecyberpulse"), link("/thecyberpulse/bio"), link("/thecyberpulse/releases"))
+      expect(numbers(half)).to eq((0..8).to_a)
     end
 
-    SitePart.set!(:music, true)
+    SitePart.set!(:thecyberpulse, true)
     SitePart.set!(:vidz, false)
     halves.each do |half|
       expect(half).to include(link("/thecyberpulse"), link("/thecyberpulse/bio"), link("/thecyberpulse/releases"))
@@ -124,10 +123,29 @@ RSpec.describe "Nav gating", type: :request do
       expect(numbers(half)).to eq((0..8).to_a)
     end
 
-    SitePart.set!(:music, false)
+    SitePart.set!(:thecyberpulse, false)
     halves.each do |half|
       expect(half).not_to match(/cyberpul\.se/i)
-      expect(numbers(half)).to eq((0..4).to_a)
+      expect(numbers(half)).to eq((0..7).to_a)
+    end
+  end
+
+  it "keeps both artists in the nav while music is closed, and XERAEN on its own switch" do
+    SitePart.set!(:music, false)
+    halves.each do |half|
+      expect(half).to include(link("/thecyberpulse"), link("/thecyberpulse/bio"), link("/thecyberpulse/releases"),
+        link("/thecyberpulse/vidz"), link("/xeraen"), link("/xeraen/bio"), link("/xeraen/releases"))
+      expect(half).to match(/2(<\/span>&nbsp;XERAEN\.net|\. XERAEN\.NET)/)
+      expect(half).not_to include(link("/fm"), link("/vault"), link("/f/net"))
+      expect(numbers(half)).to eq((0..6).to_a)
+    end
+
+    SitePart.set!(:music, true)
+    SitePart.set!(:xeraen, false)
+    halves.each do |half|
+      expect(half).not_to match(/xeraen/i)
+      expect(half).to include(link("/thecyberpulse"), link("/fm"))
+      expect(numbers(half)).to eq((0..7).to_a)
     end
   end
 
@@ -149,8 +167,7 @@ RSpec.describe "Nav gating", type: :request do
     expect(response.body).to include('id="player-bar"', 'data-controller="terminal-egg"')
     tracked = response.body.scan(/<[^>]*data-turbo-track="reload"[^>]*>/)
 
-    SitePart.set!(:music, false)
-    SitePart.set!(:terminal, false)
+    %i[music thecyberpulse xeraen terminal].each { |key| SitePart.set!(key, false) }
     get "/codex"
     expect(response.body).not_to include('id="player-bar"', "audio-element", 'data-controller="terminal-egg"')
     expect(response.body.scan(/<[^>]*data-turbo-track="reload"[^>]*>/)).to eq(tracked)
@@ -158,5 +175,28 @@ RSpec.describe "Nav gating", type: :request do
     log_in!(admin)
     get "/codex"
     expect(response.body).to include('id="player-bar"', 'data-controller="terminal-egg"')
+  end
+
+  it "keeps the player bar while one artist is open, without playlists until music opens" do
+    log_in!(hackr)
+    get "/codex"
+    expect(response.body).to include('id="player-bar"', "+ Playlist", '<meta name="playlists-open"')
+    tracked = response.body.scan(/<[^>]*data-turbo-track="reload"[^>]*>/)
+
+    SitePart.set!(:music, false)
+    SitePart.set!(:thecyberpulse, false)
+    get "/codex"
+    expect(response.body).to include('id="player-bar"', "audio-element")
+    expect(response.body).not_to include("+ Playlist", "playlists-open")
+    expect(response.body.scan(/<[^>]*data-turbo-track="reload"[^>]*>/)).to eq(tracked)
+
+    reset!
+    get "/codex"
+    expect(response.body).to include('id="player-bar"')
+    expect(response.body).not_to include("+ Playlist", "playlists-open")
+
+    SitePart.set!(:music, true)
+    get "/codex"
+    expect(response.body).not_to include("+ Playlist", "playlists-open")
   end
 end

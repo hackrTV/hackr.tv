@@ -40,5 +40,15 @@ RSpec.describe Api::ArtistsController, type: :controller do
 
   describe "POST #bio_viewed" do
     it_behaves_like "a page_view tracking endpoint", :bio_viewed, page_type: "bio"
+
+    it "refuses the view while neither music nor the artist's own part is open" do
+      session[:grid_hackr_id] = create(:grid_hackr).id
+      SitePart.set!(:music, false)
+
+      expect {
+        post :bio_viewed, params: {id: artist.slug}, format: :json
+      }.not_to change { HackrPageView.count }
+      expect(response).to have_http_status(:forbidden)
+    end
   end
 end
