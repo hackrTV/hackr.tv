@@ -22,6 +22,12 @@ RSpec.describe "Codex pages", type: :request do
       expect(response.body).to include("role: Broadcaster")
       expect(response.body).to include(entry.slug)
     end
+
+    it "fills the search box from q, escaped" do
+      get "/codex", params: {q: %("><script>alert(1)</script>)}
+
+      expect(response.body).to include('value="&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;"')
+    end
   end
 
   describe "GET /codex/:slug" do

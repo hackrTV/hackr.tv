@@ -24,7 +24,9 @@ minutes: 20
    `/root/site_parts`), THE PULSE GRID readouts as key/value rows, destinations and the
    prompt (which must NOT grab focus on load). While logged in, this
    registers a bio view (feeds the `artist_bios_viewed_all`
-   achievement) — no visible change required, just no errors.
+   achievement) — no visible change required, just no errors. Under
+   `// THE BROADCAST //`, "Fracture Network" opens
+   `/codex/the-fracture-network`.
 3. Visit `/xeraen`. → The XERAEN console (2026-10-28): a left-anchored
    terminal screen like the home page — `XERAEN · OMNIWAVE GENESIS VECTOR
    · ● TRANSMITTING` bar, a status block (HANDLE / NETWORK / VOICE OF /

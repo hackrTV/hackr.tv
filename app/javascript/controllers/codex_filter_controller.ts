@@ -16,6 +16,11 @@ export default class extends Controller {
 
   private selectedType = 'all'
 
+  connect (): void {
+    this.selectedType = this.typeButtonTargets.find(b => b.classList.contains('cyan-168'))?.dataset.type || 'all'
+    this.filter()
+  }
+
   setType (event: MouseEvent): void {
     const button = event.currentTarget as HTMLElement
     this.selectedType = button.dataset.type || 'all'
