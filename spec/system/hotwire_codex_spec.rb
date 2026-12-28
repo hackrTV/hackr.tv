@@ -49,4 +49,28 @@ RSpec.describe "Hotwire codex pages", type: :system do
     expect(page).to have_css(".codex-entry-name", text: "The Fracture Network")
     expect(page.evaluate_script("window.__turbo_marker")).to eq(true)
   end
+
+  it "opens filtered by the q parameter" do
+    visit "/codex?q=legendary"
+
+    expect(page).to have_field("codex-search", with: "legendary")
+    expect(page).to have_content("Showing 1 of 2 entries")
+    expect(page).to have_no_content("The resistance")
+
+    find_field("codex-search").send_keys([:control, "a"], :backspace)
+    expect(page).to have_content("Showing 2 of 2 entries")
+    expect(page).to have_content("The resistance")
+  end
+
+  it "keeps the type filter when coming back from an entry" do
+    visit "/codex"
+    click_button(text: /Faction/)
+    within(".codex-grid") { click_link(text: /The Fracture Network/) }
+    expect(page).to have_css(".codex-entry-name", text: "The Fracture Network")
+
+    page.go_back
+    expect(page).to have_css("button.cyan-168", text: /Faction/)
+    expect(page).to have_content("Showing 1 of 2 entries")
+    expect(page).to have_no_content("Legendary hackr")
+  end
 end

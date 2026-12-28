@@ -120,11 +120,11 @@ handbook_sections:
 
           THE PULSE GRID is the text-based MUD at the heart of hackr.tv.
           Operatives move between rooms, interact with mobs, collect items,
-          mine [[CRED]], and unlock progression.
+          mine [CRED](/handbook/cred-economy), and unlock progression.
 
           ## Core systems
 
-          - **Explore** — move through zones and rooms with `go`, `look`, `examine`. Rooms are organized into zones within geographic [regions](/codex).
+          - **Explore** — move through zones and rooms with `go`, `look`, `examine`. Rooms are organized into zones within geographic [regions](/codex?q=regional+location).
           - **Items & Inventory** — collect, stack, drop, use, and manage a 16-slot inventory. See [Inventory & Items](/handbook/inventory-items).
           - **Vitals** — manage your HP, Energy, and Psyche. Running out of HP triggers emergency RestorePoint™ respawn. See [Vitals & Recovery](/handbook/vitals-recovery).
           - **Progress** — earn XP, raise your [Clearance Level](/handbook/clearance-levels), unlock new zones and commands.

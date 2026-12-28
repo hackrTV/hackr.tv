@@ -11,7 +11,7 @@
     <div class="codex-filters">
       <div>
         <label for="codex-search" class="codex-filter-label">SEARCH:</label>
-        <input id="codex-search" type="text" placeholder="Search by name or summary..."
+        <input id="codex-search" type="text" placeholder="Search by name or summary..." value="<%= params[:q] %>"
                class="tui-input codex-search"
                data-codex-filter-target="search" data-action="input->codex-filter#filter">
       </div>

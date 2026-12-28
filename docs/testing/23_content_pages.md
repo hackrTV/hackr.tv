@@ -26,7 +26,9 @@ minutes: 20
 
 7. Visit `/handbook`. → Sections with articles (~34 across 8 sections).
 8. Open an article. → Markdown renders; section nav present;
-   cross-links work.
+   cross-links work. On `/handbook/pulse-grid-overview`, "regions" opens
+   the Codex with `regional location` in the search box and 16 entries
+   shown.
 
 ## Code browser (/code)
 
